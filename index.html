@@ -107,7 +107,7 @@ body.night #brand{color:#EDEAF7}
 /* ---- bright cartoon theme ---- */
 :root{--ink:#3B2A1E;--soft:#7A6A5C;--leaf:#4CBB3F;--leaf2:#2E9E3A;--cream:#FFFFFF;--clay:#FF7A45;--serif:'Fredoka','ZCOOL KuaiLe',ui-rounded,'SF Pro Rounded','PingFang SC',sans-serif}
 html,body{font-family:'Fredoka','ZCOOL KuaiLe',ui-rounded,'SF Pro Rounded','PingFang SC',sans-serif;background:linear-gradient(180deg,#6FC8FF 0%,#9EDCFF 40%,#D4F1FF 100%)}
-body.night{background:linear-gradient(180deg,#2B3A8C 0%,#4E5BB8 55%,#8A7BD1 100%)}
+body.night{background:linear-gradient(180deg,#26407E 0%,#4A6CB0 55%,#89A4D8 100%)}
 #sky .c{opacity:.95}
 #brand{font-weight:700;font-size:24px;color:#fff;text-shadow:0 3px 0 #3E9BD9;letter-spacing:.3px}#brand span{color:#FFE14D}
 #count{background:#fff;border:3px solid #3B2A1E;box-shadow:0 4px 0 #3B2A1E;color:var(--ink);font-weight:700}
@@ -197,7 +197,7 @@ body.dawn{background:radial-gradient(80% 45% at 75% 12%,#FFF4E0 0%,rgba(255,244,
 body.day{background:radial-gradient(80% 45% at 78% 8%,#FFFBEA 0%,rgba(255,251,234,0) 50%),linear-gradient(180deg,#9FD8F5 0%,#CFEAF3 45%,#F2F0E6 100%)}
 body.dusk{background:radial-gradient(80% 45% at 70% 18%,#FFE3B8 0%,rgba(255,227,184,0) 55%),linear-gradient(180deg,#F49A7E 0%,#F8BFA0 40%,#EBD3DE 100%)}
 #haze{position:fixed;left:0;right:0;bottom:0;height:20vh;pointer-events:none;z-index:0;background:linear-gradient(0deg,rgba(255,255,255,.4),rgba(255,255,255,0))}
-body.night #haze{background:linear-gradient(0deg,rgba(150,130,200,.35),rgba(150,130,200,0))}
+body.night #haze{background:linear-gradient(0deg,rgba(140,170,225,.35),rgba(140,170,225,0))}
 body.dusk #haze{background:linear-gradient(0deg,rgba(255,225,215,.45),rgba(255,225,215,0))}
 #brand{text-shadow:0 2px 0 rgba(60,90,120,.35)}
 
@@ -345,6 +345,12 @@ body.intro #top,body.intro #bar,body.intro #bookbtn,body.intro #sky,body.intro #
 #webm .row{display:flex;gap:8px;margin-top:12px}#webm .col{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 #webm button{flex:1;border:0;border-radius:99px;padding:12px;font:inherit;font-weight:700;font-size:15px}#webm .ok{background:#FF7A45;color:#fff}#webm .ok:disabled{opacity:.4}#webm .no{background:#F1ECE2;color:#6B5E50}#webm .lk{background:none;color:#8A7F70;font-size:14px}
 #webm small{display:block;margin-top:10px;font-size:12px;color:#A79C8C}
+#fdet .rows div{font-size:16px;padding:11px 14px}#fdet .fl{font-size:19px}#fdet h3{font-size:29px}#fdet .mem{font-size:15px}#fdet .one p{font-size:14.5px}#fdet .one b{font-size:17px}#fdet .dr{font-size:12px}
+#wline{position:fixed;left:50%;top:30%;z-index:6;transform:translate(-50%,10px) scale(.96);opacity:0;pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,1.4,.4,1);background:#fff;border:3px solid #3B2A1E;box-shadow:0 5px 0 #3B2A1E;border-radius:20px;padding:13px 18px;max-width:min(82vw,360px);font-size:17px;line-height:1.5;font-weight:700;color:#3B2A1E;text-align:center;text-shadow:none;font-family:var(--serif)}
+#wline.on{opacity:1;transform:translate(-50%,0) scale(1)}#wline:after{content:'';position:absolute;left:50%;bottom:-11px;width:16px;height:16px;background:#fff;border-right:3px solid #3B2A1E;border-bottom:3px solid #3B2A1E;transform:translateX(-50%) rotate(45deg)}
+#waterbtn{position:fixed;left:0;top:0;z-index:6;display:none;align-items:center;gap:6px;background:#7CCBFF;color:#123;border:3px solid #3B2A1E;box-shadow:0 4px 0 #3B2A1E;border-radius:99px;padding:9px 16px 9px 12px;font-size:16px;font-weight:800;font-family:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#waterbtn.on{display:flex;animation:wbob 1.4s ease-in-out infinite}#waterbtn:active{box-shadow:0 1px 0 #3B2A1E;margin-top:3px}#waterbtn i{font-style:normal;font-size:20px}
+@keyframes wbob{50%{margin-top:-5px}}
 </style>
 </head>
 <body>
@@ -353,7 +359,7 @@ body.intro #top,body.intro #bar,body.intro #bookbtn,body.intro #sky,body.intro #
 <div id="label"></div>
 <div id="combo"></div>
 <div id="hint">Tap the rock to smash it</div>
-<div id="toast"></div><div id="nb"></div>
+<div id="toast"></div><div id="wline" role="status" aria-live="polite"></div><button id="waterbtn" type="button"><i>💧</i><span></span></button><div id="nb"></div>
 <div id="echo" role="status"></div>
 <div id="quote" aria-live="polite"></div>
 <button id="bchip" type="button"><i></i><span></span></button>
@@ -427,8 +433,8 @@ const PLANTS=[ // [file, height, weight]
  [Q+'n_Plant_3.glb',.36,2],[Q+'c_Pumpkin_4.glb',.34,1],[Q+'n_CommonTree_1.glb',1.25,2],[Q+'n_BirchTree_1.glb',1.35,1],[Q+'n_CommonTree_3.glb',1.1,1],[Q+'c_Orange_4.glb',1.0,1],[Q+'n_Willow_1.glb',1.25,1]];
 const ROCKS=[Q+'n_Rock_1.glb',Q+'n_Rock_3.glb',Q+'n_Rock_5.glb'];
 const LANG=store.get('rg_lang','auto');const ZH=(params.get('lang')||(LANG!=='auto'?LANG:'')||navigator.language||'').toLowerCase().startsWith('zh');
-const T=ZH?{wApp:'App 版',wNotifyRow:'📱 App 上线时通知我',wNotifyT:'App 上线时通知你',wNotifyP:'Rage Garden 的 iPhone 版正在准备上架。留个邮箱，上线那天发你一封，就这一封。',wNotifyBtn:'通知我',wNotifyBtn2:'📱 App 上线时通知我',wNotifyS:'邮箱只用来发这一次上线通知，发完就删。',wNotifyDone:'记下啦 🌱',wNotifyDoneP:'上线那天第一时间告诉你。你的花园也可以一起带过去。',wCarryBtn:'🎒 带走我的花园',wCarryT:'把花园带到 App',wCarryP:'复制下面这串代码，装好 App 以后，在 设置 → 导入网页版花园 里粘贴，花园就搬过去了。代码只在你自己手里，我们看不到。',wCopy:'复制',wCopied:'已复制 ✓',wCopyManual:'请长按选中后复制',wGateT:'你已经种了 {n} 株花啦',wGateP:'iPhone 版快上线了，到时候这座花园可以完整带过去，接着种。',wGateLive:'iPhone 版已经上线，把这座花园带过去，接着种吧。',wGetApp:'📱 去 App Store 下载',wKeep:'先在这里继续玩',wImpT:'导入网页版花园',wImpP:'把网页版里「带走我的花园」复制的代码粘贴到这里。',wImpBtn:'导入',wImpBad:'这串代码好像不对，再复制一次试试',wImpSure:'找到一座有 {n} 株花的花园',wImpWarn:'导入会替换掉 App 里现在的花园，确定吗？',wImpGo:'导入并替换',replay:'重看开场动画',in1:'心里压着的事，越积越重',in2:'那就，砸碎它',in3:'烦恼，会长成一朵花',in4:'难过的日子，也在种花园',in5:'现在，轮到你了',inTap:'点它！',inRock:'失眠',inNow:'现在',inNotes:[['⏰','时钟','{t}，还是睡不着'],['💬','老板','明早 8 点开会，别迟到'],['💳','账单','房租还有 3 天到期'],['💬','妈妈','怎么又不回消息？'],['📅','提醒','报告今天截止'],['🔔','通知','还有 9 条未读']],thisOne:'这一株',inBoom:'砰！',inNext:'第二天…',inLine:'砸碎烦恼，种出花园',waterTip:'轻轻点几下，给它浇浇水 💧',jarR:'🫙 还记得 {d} 吗？那天你因为「{w}」开心过～',opAgain:'再砸一块',opBreath:'深呼吸一下',opJar:'看看开心罐',opTalk:'想找人聊聊',hDex:'图鉴',hDexS:'花、开心花、花园住户',hRec:'记录',hRecS:'心情天气、开心罐、收到的话',hSet:'设置',hSetS:'语言、画面、手感、声音、数据',segF:'花',segG:'开心花',segR:'住户',dexTap:'点一下看详情',fl:'花语',how:'怎么解锁',smN0:'砸过',smN:'{n} 次',plN0:'种过',plN:'{n} 次',stage:'阶段',days:'这些天',back:'返回',lang:'语言',langA:'跟随系统',jar:'开心罐',jarh:'开心的时候种下的小事，都装在这里',noJar:'还空着，开心的时候来种一朵',noRec:'还没有记录',drag:'左右拖动可以转着看',ph:'写下烦心事，逗号隔开',go:'砸碎',hint:'点石头，把它砸碎',moved:'有小家伙搬进了你的花园',grew:'花园长大了，又有新地可以开荒',grewB:{meadow:'花园长大了，外面长出一片花草地～',grove:'花园长大了，外面长出一片小树林～',shore:'花园长大了，外面多了一圈小沙滩～',garden:'花园长大了～'},now:'现在点它，砸碎',clear:'全部清空了，好好看看你的花园吧',load:'花园正在生长…',last:'上一次的',passed:'后来，也过去了。',still:'那株{p}还在花园里。',from:'种下于',worry:'烦恼',none:'随手砸碎的一块',book:'花园图鉴',bsub:'每一块砸碎的烦恼，都在这里长成了什么',sm:'块烦恼砸碎',pl:'株植物',found:'种已发现',newf:'新发现',lockh:'写下关于{c}的烦恼，比如「{e}」',locko:'写点说不清的，或者不写直接砸',mems:'回忆',nomem:'还没有，下次写下名字再砸',times:'次',lv:['幼苗','长大','盛放'],res:'花园住户',resh:'开出 {n} 块地后搬来',poster:'生成本月花园海报',save:'长按图片可以保存',mon:'{m}月的花园',pst:'砸碎了 {a} 块烦恼 · 长出 {b} 株植物',most:'最常出现的是「{c}」，长成了{p}',tag:'把烦恼砸碎，种成花园',bchip:'现在，深呼吸一下',b1:'吸气',b2:'再吸一小口',b3:'慢慢呼出来',skip:'点一下跳过',stepq:'明天能做的一件小事是？',stepph:'比如：先回一封邮件',stepok:'记下',stepno:'先不用',words:'收到的话',wordsh:'砸完收到的话，都收在这里',noword:'还没有，砸一块试试吧',todos:'想做的小事',todoh:'点一下打勾',bres:'呼吸住户',bresh:'呼吸 {n} 次解锁',bmoved:'你每好好呼吸一次，花园就安静一点',mWorry:'烦心事',mJoy:'开心事',phJoy:'写下一件开心的事',goJoy:'种下',priv:'只存在你的手机里，不会上传',nWords:'这 {n} 件，都碎了。',prevQ:'上次是「{w}」的事 · {d}',prevA:'后来好点了吗？',better:'好多了',same:'还是那样',betterR:'那就好，它也算过去了。',sameR:'没关系，慢慢来。',joys:'开心的事',joyh:'种下的好事，都记在这里',setBreath:'砸完后提醒我深呼吸',sosT:'听起来你现在真的很难受。',sosA:'你不用一个人扛着。如果你有伤害自己的念头，请现在就联系一个你信任的人。',sosB:'加拿大、美国：拨打或发短信到 988',sosC:'其他地区：',sosOk:'我知道了',pickbtn:'今天心情怎么样？点我～',q0:'今天心情怎么样？',q1:'今天在烦什么？',q1g:'什么让你开心？',q1s:'可以选 3 个',q2:'现在是什么感觉？',lo:'超好',hi:'超不好',pgoG:'种下！',feedback:'给开发者说句话 💌',rush:'使劲点！！',bloomY:'昨天种下的 {n} 株开花啦～',sproutTip:'小芽明天就开花啦～',sAmb:'环境音',ob1:'心情不好吗？点这里试试～',obh:'先选个天气，再选点什么，最后点下面的按钮～',ob3:'这是你的花园～每块烦恼都会长成一株植物。之后种下的，第二天才开花哦',ob4:'长出来的都收在这里～',obOk:'好～',obDone:'知道啦',obSkip:'跳过',sDisp:'画面',sFeel:'手感',sComp:'陪伴',sData:'我的数据',sOther:'其他',sQ:'画质',qA:'自动',qL:'省电',qH:'精美',sCalm:'减少闪屏和晃动',sSky:'天空',skyA:'跟着时间',skyD:'一直白天',skyN:'一直晚上',sStr:'砸石头力度',str0:'轻松',str1:'普通',str2:'狠狠砸',sVib:'震动',vib0:'关',vib1:'轻',vib2:'强',sSfx:'音效',sGreet:'打开时的问候',rstBtn:'重置花园',rstT:'确定要重置吗？',rstP:'花园、图鉴、所有记录和收到的话都会清空，不能恢复。',rstNo:'算了',rstOk:'确定重置',ver:'Rage Garden 1.0',dayN:'砸了 {n} 块',again:'还不够？再来一块！',tP:'植物',tG:'开心花',tR:'住户',tN:'记录',tM:'设置',fbT:'给开发者说句话',fbP:'想吐槽、想要的功能都可以写～只会发送你写的这段话。',fbSend:'发送',fbCancel:'算了',fbOk:'收到啦，谢谢你～',fbErr:'没发出去，等会儿再试试',rush3:'多点几下～',gfl:'开心花',gflh:'开心时种下的花',glock:'开心时选「{t}」种一次',more:'想多说一句？',pgo:'开砸！',nowQ:'现在呢？',moods:'心情天气',moodh:'砸之前 → 砸完之后',sosRow:'想找人聊聊 →'}
- :{wApp:'The app',wNotifyRow:'📱 Tell me when the app is out',wNotifyT:'Get told when the app is out',wNotifyP:'The iPhone version of Rage Garden is on its way. Leave your email and we’ll send one note on launch day. Just that one.',wNotifyBtn:'Notify me',wNotifyBtn2:'📱 Tell me when the app is out',wNotifyS:'Your email is used only for this one launch note, then deleted.',wNotifyDone:'Got it 🌱',wNotifyDoneP:'You’ll hear from us on launch day. Your garden can come along.',wCarryBtn:'🎒 Take my garden with me',wCarryT:'Take your garden to the app',wCarryP:'Copy this code. After installing the app, paste it in Settings → Import web garden and your garden moves over. Only you have this code; we never see it.',wCopy:'Copy',wCopied:'Copied ✓',wCopyManual:'Press and hold to copy',wGateT:'You’ve grown {n} flowers',wGateP:'The iPhone version is almost here. Your whole garden can move over when it launches.',wGateLive:'The iPhone version is out. Take this garden with you and keep growing.',wGetApp:'📱 Get it on the App Store',wKeep:'Keep playing here',wImpT:'Import web garden',wImpP:'Paste the code you copied from “Take my garden with me” on the web version.',wImpBtn:'Import',wImpBad:'That code doesn’t look right. Try copying it again.',wImpSure:'Found a garden with {n} flowers',wImpWarn:'Importing replaces the garden in this app. Continue?',wImpGo:'Import and replace',replay:'Replay the intro',in1:'The things on your mind keep piling up',in2:'So smash it',in3:'A worry can grow into a flower',in4:'Even bad days grow a garden',in5:'Now it’s your turn',inTap:'Tap it!',inRock:'CAN’T SLEEP',inNow:'now',inNotes:[['⏰','Clock','{t} and still awake'],['💬','Boss','Meeting at 8am. Don’t be late.'],['💳','Bills','Rent is due in 3 days'],['💬','Mom','Why aren’t you answering?'],['📅','Reminder','Report due today'],['🔔','Notifications','9 more unread']],thisOne:'This one',inBoom:'BOOM!',inNext:'Next day…',inLine:'Smash worries, grow a garden',waterTip:'Tap gently a few times to water it 💧',jarR:'🫙 Remember {d}? You were happy about “{w}” that day.',opAgain:'Smash one more',opBreath:'Take a breath',opJar:'Open happy jar',opTalk:'Talk to someone',hDex:'Collection',hDexS:'Flowers, happy flowers, residents',hRec:'Journal',hRecS:'Mood weather, happy jar, kind words',hSet:'Settings',hSetS:'Language, display, feel, sound, data',segF:'Flowers',segG:'Happy',segR:'Residents',dexTap:'Tap one to see more',fl:'Meaning',how:'How to unlock',smN0:'Smashed',smN:'{n}×',plN0:'Planted',plN:'{n}×',stage:'Stage',days:'Recent days',back:'Back',lang:'Language',langA:'System',jar:'Happy jar',jarh:'Little good things you planted on happy days',noJar:'Empty for now. Plant one on a good day',noRec:'Nothing here yet',drag:'Drag to turn it around',ph:"What's bugging you? Separate a few with commas",go:'Smash',hint:'Tap the rock to smash it',moved:'Someone moved into your garden',grew:'Your garden grew. New land to clear!',grewB:{meadow:'Your garden grew a flower meadow~',grove:'Your garden grew a little grove~',shore:'Your garden grew a sandy shore~',garden:'Your garden grew~'},now:'Now tap to smash it',clear:'All clear. Enjoy the garden!',load:'Growing your garden…',last:'Last time it was',passed:'And that passed too.',still:'Your {p} is still growing.',from:'Planted',worry:'Worry',none:'A rock smashed on a whim',book:'Garden book',bsub:'What every smashed worry grew into',sm:'worries smashed',pl:'plants grown',found:'found',newf:'New plant',lockh:'Smash a worry about {c}, like “{e}”',locko:'Write something vague, or smash with no words',mems:'Memories',nomem:'None yet. Name your next worry.',times:'×',lv:['Sprout','Growing','In bloom'],res:'Residents',resh:'Moves in at {n} tiles',poster:'Make this month’s poster',save:'Long-press the image to save it',mon:'My garden · {m}',pst:'{a} worries smashed · {b} plants grown',most:'Most often: {c}. It grew into {p}.',tag:'Smash worries. Grow a garden.',bchip:'Take a slow breath',b1:'Breathe in',b2:'One more sip',b3:'Slowly breathe out',skip:'Tap to skip',stepq:'One small thing you could do tomorrow?',stepph:'e.g. reply to one email',stepok:'Save',stepno:'Not now',words:'Kind words',wordsh:'Words you got after smashing',noword:'None yet. Smash one and see.',todos:'Small things',todoh:'Tap to tick',bres:'Breath residents',bresh:'Unlocks after {n} breaths',bmoved:'Every slow breath makes the garden a little calmer',mWorry:'Worry',mJoy:'Good',phJoy:'Write down something good',goJoy:'Plant',priv:'Stays on your phone. Nothing is uploaded.',nWords:'All {n}, smashed.',prevQ:'Last time: “{w}” · {d}',prevA:'Is it any better now?',better:'Much better',same:'About the same',betterR:'Good. That one passed too.',sameR:'That’s okay. One day at a time.',joys:'Good things',joyh:'Every good thing you planted',setBreath:'Remind me to take a breath',sosT:'It sounds like things are really hard right now.',sosA:'You don’t have to carry this alone. If you’re thinking about hurting yourself, please reach out to someone you trust right now.',sosB:'Canada & US: call or text 988',sosC:'Elsewhere: ',sosOk:'Okay',pickbtn:'How\'s your day? Tap me~',q0:'How\'s your day?',q1:'What\'s on your mind?',q1g:'What made you happy?',q1s:'up to 3',q2:'How does it feel?',lo:'great',hi:'awful',pgoG:'Plant it!',feedback:'Send the developer a note 💌',rush:'Tap like crazy!!',bloomY:'{n} plants from yesterday bloomed~',sproutTip:'This sprout blooms tomorrow~',sAmb:'Ambient sounds',ob1:'Rough day? Tap here to try~',obh:'Pick a weather, then a few words, then tap the button below~',ob3:'This is your garden~ Every worry grows into a plant. From now on, they bloom the next day',ob4:'Everything that grows is kept here~',obOk:'Okay~',obDone:'Got it',obSkip:'Skip',sDisp:'Display',sFeel:'Feel',sComp:'Companion',sData:'My data',sOther:'Other',sQ:'Quality',qA:'Auto',qL:'Battery',qH:'Best',sCalm:'Fewer flashes and shakes',sSky:'Sky',skyA:'Follow time',skyD:'Always day',skyN:'Always night',sStr:'Smash strength',str0:'Easy',str1:'Normal',str2:'Hard',sVib:'Vibration',vib0:'Off',vib1:'Light',vib2:'Strong',sSfx:'Sound effects',sGreet:'Greeting on open',rstBtn:'Reset garden',rstT:'Reset everything?',rstP:'Your garden, book, records and saved words will all be erased. This can’t be undone.',rstNo:'Never mind',rstOk:'Reset',ver:'Rage Garden 1.0',dayN:'{n} smashed',again:'Not enough? One more!',tP:'Plants',tG:'Happy flowers',tR:'Residents',tN:'Notes',tM:'Settings',fbT:'Send the developer a note',fbP:'Complaints, wishes, anything~ Only what you type is sent.',fbSend:'Send',fbCancel:'Never mind',fbOk:'Got it, thank you~',fbErr:'Couldn’t send. Try again later.',rush3:'Keep tapping~',gfl:'Happy flowers',gflh:'Flowers from good days',glock:'Pick “{t}” on a good day',more:'Want to say more?',pgo:'Smash!',nowQ:'And now?',moods:'Mood weather',moodh:'before → after',sosRow:'Talk to someone →'};
+const T=ZH?{wApp:'App 版',wNotifyRow:'📱 App 上线时通知我',wNotifyT:'App 上线时通知你',wNotifyP:'Rage Garden 的 iPhone 版正在准备上架。留个邮箱，上线那天发你一封，就这一封。',wNotifyBtn:'通知我',wNotifyBtn2:'📱 App 上线时通知我',wNotifyS:'邮箱只用来发这一次上线通知，发完就删。',wNotifyDone:'记下啦 🌱',wNotifyDoneP:'上线那天第一时间告诉你。你的花园也可以一起带过去。',wCarryBtn:'🎒 带走我的花园',wCarryT:'把花园带到 App',wCarryP:'复制下面这串代码，装好 App 以后，在 设置 → 导入网页版花园 里粘贴，花园就搬过去了。代码只在你自己手里，我们看不到。',wCopy:'复制',wCopied:'已复制 ✓',wCopyManual:'请长按选中后复制',wGateT:'你已经种了 {n} 株花啦',wGateP:'iPhone 版快上线了，到时候这座花园可以完整带过去，接着种。',wGateLive:'iPhone 版已经上线，把这座花园带过去，接着种吧。',wGetApp:'📱 去 App Store 下载',wKeep:'先在这里继续玩',wImpT:'导入网页版花园',wImpP:'把网页版里「带走我的花园」复制的代码粘贴到这里。',wImpBtn:'导入',wImpBad:'这串代码好像不对，再复制一次试试',wImpSure:'找到一座有 {n} 株花的花园',wImpWarn:'导入会替换掉 App 里现在的花园，确定吗？',wImpGo:'导入并替换',replay:'重看开场动画',in1:'心里压着的事，越积越重',in2:'那就，砸碎它',in3:'烦恼，会长成一朵花',in4:'难过的日子，也在种花园',in5:'现在，轮到你了',inTap:'点它！',inRock:'失眠',inNow:'现在',inNotes:[['⏰','时钟','{t}，还是睡不着'],['💬','老板','明早 8 点开会，别迟到'],['💳','账单','房租还有 3 天到期'],['💬','妈妈','怎么又不回消息？'],['📅','提醒','报告今天截止'],['🔔','通知','还有 9 条未读']],thisOne:'这一株',inBoom:'砰！',inNext:'第二天…',inLine:'砸碎烦恼，种出花园',waterTip:'点 💧 给它浇浇水',waterB:'浇水',jarR:'🫙 还记得 {d} 吗？那天你因为「{w}」开心过～',opAgain:'再砸一块',opBreath:'深呼吸一下',opJar:'看看开心罐',opTalk:'想找人聊聊',hDex:'图鉴',hDexS:'花、开心花、花园住户',hRec:'记录',hRecS:'心情天气、开心罐、收到的话',hSet:'设置',hSetS:'语言、画面、手感、声音、数据',segF:'花',segG:'开心花',segR:'住户',dexTap:'点一下看详情',fl:'花语',how:'怎么解锁',smN0:'砸过',smN:'{n} 次',plN0:'种过',plN:'{n} 次',stage:'阶段',days:'这些天',back:'返回',lang:'语言',langA:'跟随系统',jar:'开心罐',jarh:'开心的时候种下的小事，都装在这里',noJar:'还空着，开心的时候来种一朵',noRec:'还没有记录',drag:'左右拖动可以转着看',ph:'写下烦心事，逗号隔开',go:'砸碎',hint:'点石头，把它砸碎',moved:'有小家伙搬进了你的花园',grew:'花园长大了，又有新地可以开荒',grewB:{meadow:'花园长大了，外面长出一片花草地～',grove:'花园长大了，外面长出一片小树林～',shore:'花园长大了，外面多了一圈小沙滩～',garden:'花园长大了～'},now:'现在点它，砸碎',clear:'全部清空了，好好看看你的花园吧',load:'花园正在生长…',last:'上一次的',passed:'后来，也过去了。',still:'那株{p}还在花园里。',from:'种下于',worry:'烦恼',none:'随手砸碎的一块',book:'花园图鉴',bsub:'每一块砸碎的烦恼，都在这里长成了什么',sm:'块烦恼砸碎',pl:'株植物',found:'种已发现',newf:'新发现',visitor:'路过的客人',lockh:'写下关于{c}的烦恼，比如「{e}」',locko:'写点说不清的，或者不写直接砸',mems:'回忆',nomem:'还没有，下次写下名字再砸',times:'次',lv:['幼苗','长大','盛放'],res:'花园住户',resh:'开出 {n} 块地后搬来',poster:'生成本月花园海报',save:'长按图片可以保存',mon:'{m}月的花园',pst:'砸碎了 {a} 块烦恼 · 长出 {b} 株植物',most:'最常出现的是「{c}」，长成了{p}',tag:'把烦恼砸碎，种成花园',bchip:'现在，深呼吸一下',b1:'吸气',b2:'再吸一小口',b3:'慢慢呼出来',skip:'点一下跳过',stepq:'明天能做的一件小事是？',stepph:'比如：先回一封邮件',stepok:'记下',stepno:'先不用',words:'收到的话',wordsh:'砸完收到的话，都收在这里',noword:'还没有，砸一块试试吧',todos:'想做的小事',todoh:'点一下打勾',bres:'呼吸住户',bresh:'呼吸 {n} 次解锁',bmoved:'你每好好呼吸一次，花园就安静一点',mWorry:'烦心事',mJoy:'开心事',phJoy:'写下一件开心的事',goJoy:'种下',priv:'只存在你的手机里，不会上传',nWords:'这 {n} 件，都碎了。',prevQ:'上次是「{w}」的事 · {d}',prevA:'后来好点了吗？',better:'好多了',same:'还是那样',betterR:'那就好，它也算过去了。',sameR:'没关系，慢慢来。',joys:'开心的事',joyh:'种下的好事，都记在这里',setBreath:'砸完后提醒我深呼吸',sosT:'听起来你现在真的很难受。',sosA:'你不用一个人扛着。如果你有伤害自己的念头，请现在就联系一个你信任的人。',sosB:'加拿大、美国：拨打或发短信到 988',sosC:'其他地区：',sosOk:'我知道了',pickbtn:'今天心情怎么样？点我～',q0:'今天心情怎么样？',q1:'今天在烦什么？',q1g:'什么让你开心？',q1s:'可以选 3 个',q2:'现在是什么感觉？',lo:'超好',hi:'超不好',pgoG:'种下！',feedback:'给开发者说句话 💌',rush:'使劲点！！',bloomY:'昨天种下的 {n} 株开花啦～',sproutTip:'小芽明天就开花啦～',sAmb:'环境音',ob1:'心情不好吗？点这里试试～',obh:'先选个天气，再选点什么，最后点下面的按钮～',ob3:'这是你的花园～每块烦恼都会长成一株植物。之后种下的，第二天才开花哦',ob4:'长出来的都收在这里～',obOk:'好～',obDone:'知道啦',obSkip:'跳过',sDisp:'画面',sFeel:'手感',sComp:'陪伴',sData:'我的数据',sOther:'其他',sQ:'画质',qA:'自动',qL:'省电',qH:'精美',sCalm:'减少闪屏和晃动',sSky:'天空',skyA:'跟着时间',skyD:'一直白天',skyN:'一直晚上',sStr:'砸石头力度',str0:'轻松',str1:'普通',str2:'狠狠砸',sVib:'震动',vib0:'关',vib1:'轻',vib2:'强',sSfx:'音效',sGreet:'打开时的问候',rstBtn:'重置花园',rstT:'确定要重置吗？',rstP:'花园、图鉴、所有记录和收到的话都会清空，不能恢复。',rstNo:'算了',rstOk:'确定重置',ver:'Rage Garden 1.0',dayN:'砸了 {n} 块',again:'还不够？再来一块！',tP:'植物',tG:'开心花',tR:'住户',tN:'记录',tM:'设置',fbT:'给开发者说句话',fbP:'想吐槽、想要的功能都可以写～只会发送你写的这段话。',fbSend:'发送',fbCancel:'算了',fbOk:'收到啦，谢谢你～',fbErr:'没发出去，等会儿再试试',rush3:'多点几下～',gfl:'开心花',gflh:'开心时种下的花',glock:'开心时选「{t}」种一次',more:'想多说一句？',pgo:'开砸！',nowQ:'现在呢？',moods:'心情天气',moodh:'砸之前 → 砸完之后',sosRow:'想找人聊聊 →'}
+ :{wApp:'The app',wNotifyRow:'📱 Tell me when the app is out',wNotifyT:'Get told when the app is out',wNotifyP:'The iPhone version of Rage Garden is on its way. Leave your email and we’ll send one note on launch day. Just that one.',wNotifyBtn:'Notify me',wNotifyBtn2:'📱 Tell me when the app is out',wNotifyS:'Your email is used only for this one launch note, then deleted.',wNotifyDone:'Got it 🌱',wNotifyDoneP:'You’ll hear from us on launch day. Your garden can come along.',wCarryBtn:'🎒 Take my garden with me',wCarryT:'Take your garden to the app',wCarryP:'Copy this code. After installing the app, paste it in Settings → Import web garden and your garden moves over. Only you have this code; we never see it.',wCopy:'Copy',wCopied:'Copied ✓',wCopyManual:'Press and hold to copy',wGateT:'You’ve grown {n} flowers',wGateP:'The iPhone version is almost here. Your whole garden can move over when it launches.',wGateLive:'The iPhone version is out. Take this garden with you and keep growing.',wGetApp:'📱 Get it on the App Store',wKeep:'Keep playing here',wImpT:'Import web garden',wImpP:'Paste the code you copied from “Take my garden with me” on the web version.',wImpBtn:'Import',wImpBad:'That code doesn’t look right. Try copying it again.',wImpSure:'Found a garden with {n} flowers',wImpWarn:'Importing replaces the garden in this app. Continue?',wImpGo:'Import and replace',replay:'Replay the intro',in1:'The things on your mind keep piling up',in2:'So smash it',in3:'A worry can grow into a flower',in4:'Even bad days grow a garden',in5:'Now it’s your turn',inTap:'Tap it!',inRock:'CAN’T SLEEP',inNow:'now',inNotes:[['⏰','Clock','{t} and still awake'],['💬','Boss','Meeting at 8am. Don’t be late.'],['💳','Bills','Rent is due in 3 days'],['💬','Mom','Why aren’t you answering?'],['📅','Reminder','Report due today'],['🔔','Notifications','9 more unread']],thisOne:'This one',inBoom:'BOOM!',inNext:'Next day…',inLine:'Smash worries, grow a garden',waterTip:'Tap 💧 to water it',waterB:'Water',jarR:'🫙 Remember {d}? You were happy about “{w}” that day.',opAgain:'Smash one more',opBreath:'Take a breath',opJar:'Open happy jar',opTalk:'Talk to someone',hDex:'Collection',hDexS:'Flowers, happy flowers, residents',hRec:'Journal',hRecS:'Mood weather, happy jar, kind words',hSet:'Settings',hSetS:'Language, display, feel, sound, data',segF:'Flowers',segG:'Happy',segR:'Residents',dexTap:'Tap one to see more',fl:'Meaning',how:'How to unlock',smN0:'Smashed',smN:'{n}×',plN0:'Planted',plN:'{n}×',stage:'Stage',days:'Recent days',back:'Back',lang:'Language',langA:'System',jar:'Happy jar',jarh:'Little good things you planted on happy days',noJar:'Empty for now. Plant one on a good day',noRec:'Nothing here yet',drag:'Drag to turn it around',ph:"What's bugging you? Separate a few with commas",go:'Smash',hint:'Tap the rock to smash it',moved:'Someone moved into your garden',grew:'Your garden grew. New land to clear!',grewB:{meadow:'Your garden grew a flower meadow~',grove:'Your garden grew a little grove~',shore:'Your garden grew a sandy shore~',garden:'Your garden grew~'},now:'Now tap to smash it',clear:'All clear. Enjoy the garden!',load:'Growing your garden…',last:'Last time it was',passed:'And that passed too.',still:'Your {p} is still growing.',from:'Planted',worry:'Worry',none:'A rock smashed on a whim',book:'Garden book',bsub:'What every smashed worry grew into',sm:'worries smashed',pl:'plants grown',found:'found',newf:'New plant',visitor:'A visitor',lockh:'Smash a worry about {c}, like “{e}”',locko:'Write something vague, or smash with no words',mems:'Memories',nomem:'None yet. Name your next worry.',times:'×',lv:['Sprout','Growing','In bloom'],res:'Residents',resh:'Moves in at {n} tiles',poster:'Make this month’s poster',save:'Long-press the image to save it',mon:'My garden · {m}',pst:'{a} worries smashed · {b} plants grown',most:'Most often: {c}. It grew into {p}.',tag:'Smash worries. Grow a garden.',bchip:'Take a slow breath',b1:'Breathe in',b2:'One more sip',b3:'Slowly breathe out',skip:'Tap to skip',stepq:'One small thing you could do tomorrow?',stepph:'e.g. reply to one email',stepok:'Save',stepno:'Not now',words:'Kind words',wordsh:'Words you got after smashing',noword:'None yet. Smash one and see.',todos:'Small things',todoh:'Tap to tick',bres:'Breath residents',bresh:'Unlocks after {n} breaths',bmoved:'Every slow breath makes the garden a little calmer',mWorry:'Worry',mJoy:'Good',phJoy:'Write down something good',goJoy:'Plant',priv:'Stays on your phone. Nothing is uploaded.',nWords:'All {n}, smashed.',prevQ:'Last time: “{w}” · {d}',prevA:'Is it any better now?',better:'Much better',same:'About the same',betterR:'Good. That one passed too.',sameR:'That’s okay. One day at a time.',joys:'Good things',joyh:'Every good thing you planted',setBreath:'Remind me to take a breath',sosT:'It sounds like things are really hard right now.',sosA:'You don’t have to carry this alone. If you’re thinking about hurting yourself, please reach out to someone you trust right now.',sosB:'Canada & US: call or text 988',sosC:'Elsewhere: ',sosOk:'Okay',pickbtn:'How\'s your day? Tap me~',q0:'How\'s your day?',q1:'What\'s on your mind?',q1g:'What made you happy?',q1s:'up to 3',q2:'How does it feel?',lo:'great',hi:'awful',pgoG:'Plant it!',feedback:'Send the developer a note 💌',rush:'Tap like crazy!!',bloomY:'{n} plants from yesterday bloomed~',sproutTip:'This sprout blooms tomorrow~',sAmb:'Ambient sounds',ob1:'Rough day? Tap here to try~',obh:'Pick a weather, then a few words, then tap the button below~',ob3:'This is your garden~ Every worry grows into a plant. From now on, they bloom the next day',ob4:'Everything that grows is kept here~',obOk:'Okay~',obDone:'Got it',obSkip:'Skip',sDisp:'Display',sFeel:'Feel',sComp:'Companion',sData:'My data',sOther:'Other',sQ:'Quality',qA:'Auto',qL:'Battery',qH:'Best',sCalm:'Fewer flashes and shakes',sSky:'Sky',skyA:'Follow time',skyD:'Always day',skyN:'Always night',sStr:'Smash strength',str0:'Easy',str1:'Normal',str2:'Hard',sVib:'Vibration',vib0:'Off',vib1:'Light',vib2:'Strong',sSfx:'Sound effects',sGreet:'Greeting on open',rstBtn:'Reset garden',rstT:'Reset everything?',rstP:'Your garden, book, records and saved words will all be erased. This can’t be undone.',rstNo:'Never mind',rstOk:'Reset',ver:'Rage Garden 1.0',dayN:'{n} smashed',again:'Not enough? One more!',tP:'Plants',tG:'Happy flowers',tR:'Residents',tN:'Notes',tM:'Settings',fbT:'Send the developer a note',fbP:'Complaints, wishes, anything~ Only what you type is sent.',fbSend:'Send',fbCancel:'Never mind',fbOk:'Got it, thank you~',fbErr:'Couldn’t send. Try again later.',rush3:'Keep tapping~',gfl:'Happy flowers',gflh:'Flowers from good days',glock:'Pick “{t}” on a good day',more:'Want to say more?',pgo:'Smash!',nowQ:'And now?',moods:'Mood weather',moodh:'before → after',sosRow:'Talk to someone →'};
 const CATS=[ // id, regex, zh, en, hero model, hero height, leaf tint, petal tint
  ['work',/工作|上班|加班|老板|领导|上司|会议|开会|汇报|项目|任务|客户|甲方|同事|绩效|KPI|ddl|简历|面试|实习|考试|作业|论文|学校|deadline|work|job|boss|meeting|email|project|exam|school|office|shift/i,'工作','work','cham',.6,null,null,'洋甘菊','Chamomile'],
  ['money',/钱|房租|房贷|车贷|账单|贷|税|工资|花销|信用卡|花呗|借|欠|还款|穷|买不起|涨价|rent|bill|debt|tax|money|loan|salary|credit|pay/i,'钱','money','hyd',.62,null,null,'绣球','Hydrangea'],
@@ -451,9 +457,10 @@ const CRISIS=/不想活|想死|去死吧我|自杀|轻生|结束生命|活着没
 const RESP={zh:{happy:['看你挺开心，那就把好心情也种下吧。','笑出来的，都算放下了。','好心情也值得一朵花。'],angry:['气成这样，说明你真的很在乎。现在可以放下了。','火发出来了，接下来轮到你歇一会儿。'],sad:['难过的时候，不用急着好起来。','委屈是真的，你也一直在扛。'],tired:['今晚，允许自己什么都不做。','累了就停一下，花园会等你。'],vague:['说不清也没关系，碎了就好。','有些事不用说清楚。'],joy:['这朵花替你记着。','好事也值得被记住。','今天值得一朵花。']},
  en:{happy:['Sounds like a good mood. Plant that too.','Laughing it off counts.','A good mood deserves a flower.'],angry:['That much anger means you care. You can set it down now.','It’s out. Your turn to rest.'],sad:['You don’t have to feel better right away.','It hurts, and you’re still here.'],tired:['Tonight, doing nothing is allowed.','Rest. The garden will wait.'],vague:['No need to explain. It’s smashed.','Some things don’t need words.'],joy:['This flower will remember it for you.','Good things deserve to be kept.','Today earned a flower.']}};
 const pickR=a=>a[Math.floor(Math.random()*a.length)];
+function pickNew(a){const rec=(typeof state!=='undefined'&&state.recentLines)||[];const f=a.filter(x=>!rec.includes(x));const v=pickR(f.length?f:a);if(typeof state!=='undefined'){state.recentLines=[v,...rec.filter(x=>x!==v)].slice(0,15)}return v}
 function moodOf(t){for(const k of ['angry','sad','tired','happy'])if(MOOD[k].test(t))return k;return null}
 function respond(words,cat){const R=RESP[ZH?'zh':'en'],all=words.join(' ');const m=moodOf(all);let line;
- if(m)line=pickR(R[m]);else if(cat[0]==='other'&&all.replace(/\s/g,'').length<=4)line=pickR(R.vague);else line=quoteFor(cat);
+ if(m)line=pickNew(R[m]);else if(cat[0]==='other'&&all.replace(/\s/g,'').length<=4)line=pickNew(R.vague);else line=quoteFor(cat);
  let head='';if(words.length===1){const w=words[0],L=ZH?12:26;head=(ZH?'「':'“')+(w.length>L?w.slice(0,L)+'…':w)+(ZH?'」':'”')}else if(words.length>1)head=T.nWords.replace('{n}',words.length);
  return {head,line}}
 
@@ -500,10 +507,10 @@ let sess=null;
 function inviteLine(S){const L=LN().invite,b=S.l<=4?'lo':'hi';if(S.tags.length&&b==='lo'&&Math.random()<.5)return L.tag.replace('{t}',tagN(S.tags[0]));return pickR(L[b])}
 function respondSess(S){const L=LN(),b=band(S.l);let line;
  const tl=S.tags.map(t=>L.tag[t]).filter(Boolean);
- if(tl.length&&b==='lo'&&Math.random()<.5)line=pickR(pickR(tl));else line=pickR(L.end[S.f][b]);
+ if(tl.length&&b==='lo'&&Math.random()<.5)line=pickNew(tl.flat());else line=pickNew(L.end[S.f][b]);
  const head=WX[S.l-1]+' '+(S.tags.length?S.tags.map(tagN).join(' · '):feelN(S.f));
  return {head,line}}
-function quoteFor(cat){const Q=QUOTES[ZH?'zh':'en'];const pool=[...Q.all,...(Q[cat[0]]||[]),...(Q[cat[0]]||[])];return pool[Math.floor(Math.random()*pool.length)]}
+function quoteFor(cat){const Q=QUOTES[ZH?'zh':'en'];const pool=[...Q.all,...(Q[cat[0]]||[]),...(Q[cat[0]]||[])];return pickNew(pool)}
 const EX={work:['加班','overtime'],money:['房租','rent'],love:['吵架','a fight'],tired:['失眠','no sleep'],anger:['气死了','so mad'],anxiety:['好焦虑','anxious'],family:['妈妈','mom'],body:['腰疼','back pain'],other:['','']};
 const OTHER=['other',null,'心事','worry','daisy',.5,null,null,'雏菊','Daisy'];
 const lvOf=n=>n>=7?2:n>=3?1:0;
@@ -526,7 +533,7 @@ async function bthumb(b){const k='b_'+b[0];if(thumbs[k])return thumbs[k];
  else{m=await model(Q+'c_Koi.glb',{w:1,shadow:false});m.traverse(o=>{if(o.isMesh&&o.material){o.material=o.material.clone();o.material.color&&o.material.color.setHex(0xFFC23D)}})}
  return thumbs[k]=snap(m)}
 async function discB(b){const img=await bthumb(b);const d=$('disc');d.querySelector('.in').innerHTML=`<img src="${img}" alt=""><small>${esc(T.bres)}</small><b>${esc(ZH?b[2]:b[3])}</b><p>${esc(T.bmoved)}</p>`;d.classList.add('on');$('bookbtn').classList.add('new');[523,659,784].forEach((f,i)=>tone(f,.35,.1,'sine',i*.1));const off=()=>{d.classList.remove('on')};d.addEventListener('pointerdown',off,{once:true});setTimeout(off,3800)}
-const ANIMALS=[[Q+'a_Fox.glb',.42,3,'狐狸','Fox'],[Q+'a_ShibaInu.glb',.4,6,'柴犬','Shiba'],[Q+'a_Deer.glb',.75,9,'小鹿','Deer'],[Q+'a_Alpaca.glb',.7,12,'羊驼','Alpaca'],[Q+'a_Husky.glb',.45,16,'哈士奇','Husky'],[Q+'a_Horse_White.glb',.85,20,'白马','White horse'],[Q+'a_Stag.glb',.9,25,'雄鹿','Stag']];
+const ANIMALS=[[Q+'a_Deer.glb',.75,3,'小鹿','Deer'],[Q+'a_Alpaca.glb',.7,6,'羊驼','Alpaca'],[Q+'a_Horse_White.glb',.85,10,'小马','Pony'],[Q+'a_Stag.glb',.9,15,'雄鹿','Stag']];
 
 // ---------- hex grid ----------
 const HX=2.0,HZ=Math.sqrt(3);
@@ -544,7 +551,10 @@ const key=(q,r)=>q+','+r;
 const HAD=store.get('rg_state',null)!==null;let state=store.get('rg_state',{bloomed:{},smashed:0,worries:[]});state.breaths=state.breaths||0;state.heard=state.heard||[];state.todos=state.todos||[];
 if(DEMO){radius=2;state={bloomed:{},smashed:0,worries:[],breaths:0,heard:[],todos:[]}}
 // the land is a set of tiles. New gardens start with one rock and grow a tile at a time; older gardens keep their full island.
-if(!Array.isArray(state.land)){const L=[];const n0=HAD||DEMO?radius:0;for(let n=0;n<=n0;n++)for(const [q,r] of ring(n))L.push(key(q,r));state.land=L;if(n0>=2)state.pond=key(-1,2)}
+if(!Array.isArray(state.ponds))state.ponds=state.pond?[state.pond]:[];
+if(!Array.isArray(state.land)){const L=[];const n0=HAD||DEMO?radius:0;for(let n=0;n<=n0;n++)for(const [q,r] of ring(n))L.push(key(q,r));state.land=L;if(n0>=2){state.pond=key(-1,2);state.ponds=[state.pond]}}
+// older, bigger gardens: turn a few untouched rock tiles into ponds
+if(!DEMO&&state.land.length>=14&&state.ponds.length<Math.floor(state.land.length/7)){const want=Math.floor(state.land.length/7);const cand=state.land.filter(k=>!state.ponds.includes(k)&&!state.bloomed[k]&&k!=='0,0'&&hd(...k.split(',').map(Number))>=2&&!(state.joys||[]).some(j=>j.k===k));for(const k of cand){if(state.ponds.length>=want)break;const [q,r]=k.split(',').map(Number);if([[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]].some(([dq,dr])=>state.ponds.includes(key(q+dq,r+dr))))continue;state.ponds.push(k)}state.pond=state.ponds[0]||state.pond}
 const landC=new THREE.Vector3();
 function landR(){let m=0;landC.set(0,0,0);for(const k of state.land){const [q,r]=k.split(',').map(Number);m=Math.max(m,hd(q,r));landC.add(hexPos(q,r))}landC.multiplyScalar(1/Math.max(1,state.land.length));return m}
 radius=landR();
@@ -580,36 +590,32 @@ async function addTile(q,r,water=false){
   for(let i=0;i<5;i++){const pb=new THREE.Mesh(new THREE.DodecahedronGeometry(.06+i%3*.03,0),new THREE.MeshStandardMaterial({color:[0xB9B2A2,0x9E9787,0xCFC7B5][i%3],flatShading:true}));pb.position.set(Math.cos(i*1.7)*.5,-.6,Math.sin(i*1.7)*.45);base.add(pb)}
   const wm=new THREE.MeshPhysicalMaterial({color:0x5BC0F0,roughness:.08,metalness:0,clearcoat:1,clearcoatRoughness:.15,transparent:true,opacity:.62,depthWrite:false});const w=new THREE.Mesh(G.wcol,wm);w.renderOrder=2;base.add(w);t.waterMat=wm;
   const sh=new THREE.Mesh(new THREE.CircleGeometry(.62,6),new THREE.MeshBasicMaterial({color:0xFFFFFF,transparent:true,opacity:.18,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.rotation.z=Math.PI/6;sh.position.y=-.105;sh.renderOrder=3;base.add(sh);t.shine=sh}
- if(PATHK.has(t.k)){const dir=new THREE.Vector3(1,0,-1.7).normalize();const sm=new THREE.MeshStandardMaterial({color:0xE2D6BC,roughness:.95,flatShading:true});
-  for(const o of [-.58,-.05,.5]){const st=new THREE.Mesh(new THREE.CylinderGeometry(.15+hrand(q,r,o*9)*.05,.17,.05,7),sm);st.position.set(dir.x*o+(hrand(q,r,o*5)-.5)*.12,.02,dir.z*o+(hrand(q,r,o*7)-.5)*.12);st.rotation.y=hrand(q,r,o)*3;st.receiveShadow=true;base.add(st)}}
+ if(PATHK.has(t.k)){const dir=new THREE.Vector3(1,0,-1.7).normalize();const sm=new THREE.MeshStandardMaterial({color:0xB9AE9C,roughness:1,flatShading:true});
+  const side=new THREE.Vector3(-dir.z,0,dir.x);[-.66,-.22,.22,.66].forEach((o,i)=>{const st=new THREE.Mesh(new THREE.CylinderGeometry(.11+hrand(q,r,i*9)*.04,.13,.035,7),sm);const z=(i%2?.07:-.07)+(hrand(q,r,i*7)-.5)*.04;st.position.set(dir.x*o+side.x*z,.012,dir.z*o+side.z*z);st.scale.z=.8+hrand(q,r,i*3)*.3;st.rotation.y=hrand(q,r,i)*3;st.receiveShadow=true;base.add(st)})}
  t.base=base;t.group.add(base);t.mats=[grass];t.drips=drips;t.water=water;tiles.set(t.k,t);return t}
 function tintTile(t,k){if(t.water)return;for(const m of t.mats){m.color.copy(SAND).lerp(t.green||GREEN,k)}if(t.drips){t.drips.scale.setScalar(Math.max(.001,k));t.drips.visible=k>.02}}
 
 // rock
 const rockMat=()=>new THREE.MeshStandardMaterial({color:0xA7A2BC,roughness:.92,flatShading:true,emissive:0xFFF1A8,emissiveIntensity:0});
-async function addRock(t,big=false){
- let m=await model(ROCKS[(Math.abs(t.q*7+t.r*13))%ROCKS.length],{w:big?1.15:.9});{const b=new THREE.Box3().setFromObject(m),sz=new THREE.Vector3();b.getSize(sz);const cap=big?.95:.72;if(sz.y>cap)m.scale.multiplyScalar(cap/sz.y)}
- m.traverse(o=>{if(o.isMesh)o.material=rockMat()});
- m.rotation.y=(t.q*1.7+t.r*2.3);
- const holder=new THREE.Group();holder.add(m);
- // split the rock into fragments so it can crack open and shatter
- holder.updateMatrixWorld(true);const mat=rockMat();const K=5;const buckets=Array.from({length:K+1},()=>[]);let maxY=0;const tris=[];
- const inv=new THREE.Matrix4().copy(holder.matrixWorld).invert();
- m.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();const mm=new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld);g.applyMatrix4(mm);const P=g.attributes.position;
-  for(let i=0;i<P.count;i+=3){const a=new THREE.Vector3().fromBufferAttribute(P,i),b=new THREE.Vector3().fromBufferAttribute(P,i+1),c=new THREE.Vector3().fromBufferAttribute(P,i+2);tris.push([a,b,c]);maxY=Math.max(maxY,a.y,b.y,c.y)}});
+const FRAGC={};
+async function rockFrags(file,big){const key=file+'|'+big;if(FRAGC[key])return FRAGC[key];
+ let m=await model(file,{w:big?1.15:.9});{const b=new THREE.Box3().setFromObject(m),sz=new THREE.Vector3();b.getSize(sz);const cap=big?.95:.72;if(sz.y>cap)m.scale.multiplyScalar(cap/sz.y)}
+ const holder=new THREE.Group();holder.add(m);holder.updateMatrixWorld(true);const K=5;const buckets=Array.from({length:K+1},()=>[]);let maxY=0;const tris=[];
+ m.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();g.applyMatrix4(o.matrixWorld);const P=g.attributes.position;
+  for(let i=0;i<P.count;i+=3){const a=new THREE.Vector3().fromBufferAttribute(P,i),b=new THREE.Vector3().fromBufferAttribute(P,i+1),c=new THREE.Vector3().fromBufferAttribute(P,i+2);tris.push([a,b,c]);maxY=Math.max(maxY,a.y,b.y,c.y)}g.dispose()});
  for(const tr of tris){const c=tr[0].clone().add(tr[1]).add(tr[2]).multiplyScalar(1/3);let k=c.y>maxY*.72?K:Math.floor(((Math.atan2(c.z,c.x)+Math.PI)/(2*Math.PI))*K)%K;buckets[k].push(tr)}
- const frags=new THREE.Group();const fl=[];
- buckets.forEach((L,k)=>{if(!L.length)return;const arr=new Float32Array(L.length*9);const cen=new THREE.Vector3();L.forEach((tr,j)=>{tr.forEach((v,q)=>{arr.set([v.x,v.y,v.z],j*9+q*3);cen.add(v)})});cen.multiplyScalar(1/(L.length*3));
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(arr,3));g.translate(-cen.x,-cen.y,-cen.z);g.computeVertexNormals();
-  const fm=new THREE.Mesh(g,mat);fm.castShadow=true;fm.receiveShadow=true;fm.position.copy(cen);const dir=new THREE.Vector3(cen.x,k===K?.9:.15,cen.z);if(dir.lengthSq()<1e-4)dir.set(0,1,0);dir.normalize();
-  fm.userData={home:cen.clone(),dir,rot:new THREE.Vector3((Math.random()-.5),(Math.random()-.5),(Math.random()-.5))};frags.add(fm);fl.push(fm)});
- const core=new THREE.Mesh(new THREE.IcosahedronGeometry(maxY*.32,1),new THREE.MeshBasicMaterial({color:0xFFC94D}));core.position.y=maxY*.42;core.scale.setScalar(.001);frags.add(core);
- holder.remove(m);holder.add(frags);m=frags;t.group.add(holder);holder.add(blobShadow(.62,.32));
- // little weeds around the rock
- const weeds=new THREE.Group();
- for(let i=0;i<3;i++){const w=await model(Q+'n_Grass.glb',{h:.16});w.traverse(o=>{if(o.isMesh)o.material.color.lerp(new THREE.Color(0x8C8A55),.6)});const a=i*2.1+t.q,d=.72;w.position.set(Math.cos(a)*d,0,Math.sin(a)*d);weeds.add(w)}
- t.group.add(weeds);
- t.rock={holder,mesh:m,weeds,hp:0,max:4,label:'',mats:[mat],frags:fl,core};
+ const list=[];buckets.forEach((L,k)=>{if(!L.length)return;const arr=new Float32Array(L.length*9);const cen=new THREE.Vector3();L.forEach((tr,j)=>{tr.forEach((v,q)=>{arr.set([v.x,v.y,v.z],j*9+q*3);cen.add(v)})});cen.multiplyScalar(1/(L.length*3));
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(arr,3));g.translate(-cen.x,-cen.y,-cen.z);g.computeVertexNormals();const dir=new THREE.Vector3(cen.x,k===K?.9:.15,cen.z);if(dir.lengthSq()<1e-4)dir.set(0,1,0);dir.normalize();list.push({g,cen,dir})});
+ return FRAGC[key]={list,maxY,coreG:new THREE.IcosahedronGeometry(maxY*.32,1)}}
+let WEEDG0=null;const WEEDGf=()=>WEEDG0||(WEEDG0=(()=>{const b=mkB();for(let i=0;i<3;i++){const a=i*2.1,d=.72,x=Math.cos(a)*d,z=Math.sin(a)*d;for(let k=0;k<5;k++)b.petal(x,0,z,k*1.26+i,1.1+k%2*.25,.03,.15,.01,0x9A9A5E,3)}return b.geo()})());
+async function addRock(t,big=false){
+ const F=await rockFrags(ROCKS[(Math.abs(t.q*7+t.r*13))%ROCKS.length],big);const mat=rockMat();
+ const holder=new THREE.Group();holder.rotation.y=(t.q*1.7+t.r*2.3);const frags=new THREE.Group();const fl=[];
+ for(const f of F.list){const fm=new THREE.Mesh(f.g,mat);fm.castShadow=true;fm.receiveShadow=true;fm.position.copy(f.cen);fm.userData={home:f.cen.clone(),dir:f.dir.clone(),rot:new THREE.Vector3((Math.random()-.5),(Math.random()-.5),(Math.random()-.5))};frags.add(fm);fl.push(fm)}
+ const core=new THREE.Mesh(F.coreG,new THREE.MeshBasicMaterial({color:0xFFC94D}));core.position.y=F.maxY*.42;core.scale.setScalar(.001);frags.add(core);
+ holder.add(frags);t.group.add(holder);holder.add(blobShadow(.62,.32));
+ const weeds=new THREE.Mesh(WEEDGf(),FMAT);weeds.rotation.y=t.q;t.group.add(weeds);
+ t.rock={holder,mesh:frags,weeds,hp:0,max:4,label:'',mats:[mat],frags:fl,core};
  tintTile(t,0);return t.rock}
 
 
@@ -629,9 +635,9 @@ function grassInit(){const P=[],C=[];for(let k=0;k<3;k++){const a=k*2.094+.3,ca=
  im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.setColorAt(0,new THREE.Color());world.add(im);GRASS.mesh=im}
 const _gm=new THREE.Matrix4(),_gq=new THREE.Quaternion(),_gp=new THREE.Vector3(),_gs=new THREE.Vector3(),_gc=new THREE.Color(),_gy=new THREE.Vector3(0,1,0);
 function grassFor(t,anim){if(t.water||t.grassed)return;if(!GRASS.mesh)grassInit();t.grassed=true;const M=GRASS.mesh;let sd=(t.q*131+t.r*977+5000)&65535;const r=()=>((sd=(sd*9301+49297)%233280)/233280);
- const N=((state.set||{}).q==='low')?20:40;const born=anim?GU.t.value+.3:-99;const A=M.geometry.attributes.aBorn;
- for(let i=0;i<N&&M.count<GRASS.cap;i++){const edge=i<N*.55;const a=r()*6.283,d=edge?.7+r()*.17:.12+r()*.6;
-  _gp.set(t.pos.x+Math.cos(a)*d,t.dy+.005,t.pos.z+Math.sin(a)*d);_gq.setFromAxisAngle(_gy,r()*6.283);const sc=edge?.13+r()*.1:.08+r()*.08;_gs.set(sc*(.8+r()*.5),sc,sc*(.8+r()*.5));
+ const N=((state.set||{}).q==='low')?6:12;const born=anim?GU.t.value+.3:-99;const A=M.geometry.attributes.aBorn;
+ for(let i=0;i<N&&M.count<GRASS.cap;i++){const edge=i<N*.35;const a=r()*6.283,d=edge?.68+r()*.16:.18+r()*.5;
+  _gp.set(t.pos.x+Math.cos(a)*d,t.dy+.005,t.pos.z+Math.sin(a)*d);_gq.setFromAxisAngle(_gy,r()*6.283);const sc=edge?.17+r()*.08:.14+r()*.08;_gs.set(sc*(.8+r()*.5),sc,sc*(.8+r()*.5));
   _gm.compose(_gp,_gq,_gs);M.setMatrixAt(M.count,_gm);_gc.copy(t.green).offsetHSL((r()-.5)*.04,.06,(r()-.6)*.12);M.setColorAt(M.count,_gc);A.setX(M.count,born+(anim?r()*.6:0));M.count++}
  M.instanceMatrix.needsUpdate=true;M.instanceColor.needsUpdate=true;A.needsUpdate=true}
 
@@ -772,8 +778,8 @@ async function decorate(t,rnd,instant){const g=new THREE.Group();const B=t.bi;co
  if(B==='grove'&&!t.hero&&rnd()<.4){const tr=[Q+'n_CommonTree_3.glb',Q+'n_BirchTree_1.glb',Q+'n_CommonTree_1.glb'][Math.floor(rnd()*3)];const m=await model(tr,{h:1+rnd()*.4});const [x,z]=spot(.45,.7);add(m,x,z)}
  if((B==='grove'||B==='garden')&&rnd()<.22){const [cx,cz]=spot(.35,.6);for(let i=0;i<3;i++){const m=await model(Q+'c_Mushroom_4.glb',{h:.12+rnd()*.06,shadow:false});const a=i*2.1;add(m,cx+Math.cos(a)*.12,cz+Math.sin(a)*.12)}}
  {const np=B==='shore'?1:2+Math.floor(rnd()*2);for(let i=0;i<np;i++){const cl=new THREE.Mesh(new THREE.CircleGeometry(.16+rnd()*.2,7),new THREE.MeshStandardMaterial({color:t.green.clone().offsetHSL((rnd()-.5)*.04,.06,(rnd()<.5?-1:1)*(.04+rnd()*.05)),roughness:1}));cl.rotation.x=-Math.PI/2;cl.rotation.z=rnd()*6;cl.scale.set(1,.55+rnd()*.5,1);const [x,z]=spot(.1,.62);cl.position.set(x,.008+i*.002,z);g.add(cl)}}
- if(B!=='shore'&&rnd()<.5){const cm=new THREE.MeshStandardMaterial({color:t.green.clone().offsetHSL(.02,.1,-.07),roughness:.9,flatShading:true});const [cx,cz]=spot(.25,.7);for(let i=0;i<4;i++){const ox=cx+(rnd()-.5)*.22,oz=cz+(rnd()-.5)*.22;for(let k=0;k<3;k++){const l=new THREE.Mesh(CLOVG,cm);const a=k*2.094+rnd();l.position.set(ox+Math.cos(a)*.022,.03,oz+Math.sin(a)*.022);l.scale.set(1,.35,1);g.add(l)}}}
- if(B!=='shore'&&rnd()<.4){const fc=[0xFFFFFF,0xFFE36B,0xF9C6E0,0xC9B8FF][Math.floor(rnd()*4)];const fm=new THREE.MeshStandardMaterial({color:fc,roughness:.8,flatShading:true});const sm=new THREE.MeshStandardMaterial({color:0x6DA84E,roughness:.9});const [cx,cz]=spot(.25,.7);
+ if(B!=='shore'&&rnd()<.22){const cm=new THREE.MeshStandardMaterial({color:t.green.clone().offsetHSL(.02,.1,-.07),roughness:.9,flatShading:true});const [cx,cz]=spot(.25,.7);for(let i=0;i<4;i++){const ox=cx+(rnd()-.5)*.22,oz=cz+(rnd()-.5)*.22;for(let k=0;k<3;k++){const l=new THREE.Mesh(CLOVG,cm);const a=k*2.094+rnd();l.position.set(ox+Math.cos(a)*.022,.03,oz+Math.sin(a)*.022);l.scale.set(1,.35,1);g.add(l)}}}
+ if(B!=='shore'&&rnd()<.22){const fc=[0xFFFFFF,0xFFE36B,0xF9C6E0,0xC9B8FF][Math.floor(rnd()*4)];const fm=new THREE.MeshStandardMaterial({color:fc,roughness:.8,flatShading:true});const sm=new THREE.MeshStandardMaterial({color:0x6DA84E,roughness:.9});const [cx,cz]=spot(.25,.7);
   for(let i=0;i<5;i++){const ox=cx+(rnd()-.5)*.26,oz=cz+(rnd()-.5)*.26,h=.04+rnd()*.05;const st=new THREE.Mesh(STEMG,sm);st.scale.set(1,h,1);st.position.set(ox,h/2,oz);g.add(st);const f=new THREE.Mesh(DOTG,fm);f.position.set(ox,h+.008,oz);g.add(f)}}
  if(B!=='shore'&&rnd()<.15){const lm=new THREE.MeshStandardMaterial({color:[0xE59A54,0xD9783C,0xF2C14E][Math.floor(rnd()*3)],side:THREE.DoubleSide,roughness:1});for(let i=0;i<3;i++){const l=new THREE.Mesh(new THREE.CircleGeometry(.05,5),lm);l.rotation.x=-Math.PI/2;l.scale.set(1,1.6,1);const [x,z]=spot(.3,.8);l.position.set(x,.015,z);l.rotation.z=rnd()*6;g.add(l)}}
  (t.flora||t.group).add(g);t.deco=g;if(!instant){g.scale.setScalar(.001);tween(700,k=>g.scale.setScalar(Math.max(.001,easeOutBack(k))),null,500)}}
@@ -818,13 +824,28 @@ function ambStart(){const st=state.set||{};if(st.amb===false||AMB.on)return;cons
  const w=mkNoise(),wf=a.createBiquadFilter();wf.type='bandpass';wf.frequency.value=420;wf.Q.value=.6;const wg=a.createGain();wg.gain.value=.014;const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=.07;lg.gain.value=.008;lfo.connect(lg).connect(wg.gain);w.connect(wf).connect(wg).connect(master);w.start();lfo.start();
  const r=mkNoise(),rf=a.createBiquadFilter();rf.type='lowpass';rf.frequency.value=650;const rg=a.createGain();rg.gain.value=.007;const l2=a.createOscillator(),l2g=a.createGain();l2.frequency.value=.31;l2g.gain.value=.004;l2.connect(l2g).connect(rg.gain);r.connect(rf).connect(rg).connect(master);r.start();l2.start();
  AMB.nodes=[w,lfo,r,l2];
- const tick=()=>{if(!AMB.on)return;const night=document.body.classList.contains('night');const t0=a.currentTime;
-  if(!document.hidden){if(night){for(let i=0;i<3;i++){const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=4300+Math.random()*300;const t=t0+i*.07;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.006,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.05);o.connect(g).connect(master);o.start(t);o.stop(t+.08)}}
-   else{const n=2+Math.floor(Math.random()*3),base=2300+Math.random()*1300;for(let i=0;i<n;i++){const o=a.createOscillator(),g=a.createGain();o.type='sine';const t=t0+i*.11;o.frequency.setValueAtTime(base*(1+Math.random()*.15),t);o.frequency.exponentialRampToValueAtTime(base*(1.25+Math.random()*.3),t+.07);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.022,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g).connect(master);o.start(t);o.stop(t+.1)}}}
-  AMB.t=setTimeout(tick,night?900+Math.random()*1400:2200+Math.random()*5200)};tick()}
+ // birds only, daytime; a few different kinds, from different directions and distances
+ const note=(t,f0,f1,dur,gain,pan,vib)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur*.85);
+  if(vib){const v=a.createOscillator(),vg=a.createGain();v.frequency.value=vib;vg.gain.value=f0*.03;v.connect(vg).connect(o.frequency);v.start(t);v.stop(t+dur+.02)}
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+Math.min(.015,dur*.2));g.gain.exponentialRampToValueAtTime(.0001,t+dur);let out=g;if(a.createStereoPanner){const p=a.createStereoPanner();p.pan.value=pan;g.connect(p);out=p}
+  o.connect(g);out.connect(master);o.start(t);o.stop(t+dur+.03)};
+ const SONGS=[
+  (t,pan,gn)=>{const n=4+Math.floor(Math.random()*4);let x=t;const b=2400+Math.random()*900;for(let i=0;i<n;i++){const f=b*(.85+Math.random()*.45),d=.07+Math.random()*.09;note(x,f,f*(Math.random()<.5?1.18:.84),d,gn,pan,Math.random()<.4?28:0);x+=d+.03+Math.random()*.05}},
+  (t,pan,gn)=>{const f=3300+Math.random()*500;for(let r=0;r<2;r++){note(t+r*.42,f,f*1.02,.16,gn,pan,0);note(t+r*.42+.2,f*.78,f*.74,.18,gn*.9,pan,0)}},
+  (t,pan,gn)=>{const f=4200+Math.random()*700,n=7+Math.floor(Math.random()*6);for(let i=0;i<n;i++)note(t+i*.055,f*(1-i*.012),f*(1-i*.012)*.93,.045,gn*.75,pan,0)},
+  (t,pan,gn)=>{const f=1900+Math.random()*400;note(t,f,f*1.6,.22,gn,pan,0);note(t+.3,f*1.5,f*1.1,.24,gn*.85,pan,6)}];
+ const tick=()=>{if(!AMB.on)return;const night=document.body.classList.contains('night');
+  if(!document.hidden&&!night&&a.state==='running'){const pan=Math.random()*1.6-.8,gn=.008+Math.random()*.014;pickR(SONGS)(a.currentTime+.05,pan,gn);if(Math.random()<.25){const p2=-pan*.8;setTimeout(()=>{if(AMB.on&&a.state==='running')pickR(SONGS)(a.currentTime+.05,p2,gn*.7)},900+Math.random()*1200)}}
+  AMB.t=setTimeout(tick,night?4000:3000+Math.random()*6500)};AMB.t=setTimeout(tick,1500)}
 function ambStop(){if(!AMB.on)return;AMB.on=false;clearTimeout(AMB.t);try{AMB.master.gain.linearRampToValueAtTime(0,AC.currentTime+.6);const ns=AMB.nodes;setTimeout(()=>ns.forEach(n=>{try{n.stop()}catch(e){}}),800)}catch(e){}}
 addEventListener('pointerdown',()=>ambStart(),{once:true});
-document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else AC.resume()});
+try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
+let audioStale=false;
+function audioRebuild(){const old=AC;const was=AMB.on;if(was){AMB.on=false;clearTimeout(AMB.t);try{AMB.nodes.forEach(n=>{try{n.stop()}catch(e){}})}catch(e){}}AC=null;FX=null;try{old&&old.close()}catch(e){}ctx();if(was||(state.set||{}).amb!==false)ambStart()}
+function audioWake(){if(!AC)return;if(AC.state==='closed'){audioRebuild();return}if(AC.state!=='running'){AC.resume().catch(()=>{})}}
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden){audioStale=true;try{AC.suspend()}catch(e){}}else audioWake()});
+addEventListener('pageshow',e=>{if(e.persisted)audioStale=true;audioWake()});addEventListener('focus',audioWake);
+addEventListener('pointerdown',()=>{if(!AC)return;if(audioStale||AC.state!=='running'){audioStale=false;audioRebuild()}},{capture:true,passive:true});
 const buzz=p=>{const v=(state.set||{}).vib??2;if(!v)return;try{navigator.vibrate&&navigator.vibrate(v===1?(Array.isArray(p)?p.map(x=>x*.5):p*.5):p)}catch(e){}};
 
 // ---------- camera framing ----------
@@ -846,7 +867,8 @@ function focus(t,label){current=t;if(t){if(label&&!t.rock.big){t.rock.big=1;cons
 function nextWild(){const w=wildTiles();if(!w.length)return null;w.sort((a,b)=>a.pos.length()-b.pos.length());return w[0]}
 
 function hbuzz(st){const v=(state.set||{}).vib??2;if(!v)return;if(v===1)st='LIGHT';try{const H=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Haptics;if(H)H.impact({style:st})}catch(e){}}
-async function hit(){
+let lastHitT=0;
+async function hit(){lastHitT=performance.now();
  if(!current||current.bloom||!current.rock)return;const t=current,r=t.rock;r.hp++;const k=r.hp/r.max;hbuzz(r.hp>=r.max?'HEAVY':'LIGHT');
  // squash + jolt
  for(const fm of r.frags){const u=fm.userData;const off=.012+.075*Math.pow(k,1.4);fm.position.copy(u.home).addScaledVector(u.dir,off);fm.rotation.set(u.rot.x*k*.18,u.rot.y*k*.18,u.rot.z*k*.18)}
@@ -880,12 +902,12 @@ function smash(t){$('pring').classList.remove('on');$('rush').classList.remove('
  const first=!Object.values(state.bloomed).some(v=>v&&v.d);const info={s:Math.floor(Math.random()*1e6),c:cat[0],w:r.label||'',d:now};if(!first&&!DEMO)info.sp=1;if(sess&&r.cat){info.l=sess.l;if(r.txt)info.x=r.txt;sess.infos.push(info)}const firstTime=!Object.values(state.bloomed).some(v=>v&&v.c===cat[0]);
  if(r.label){state.worries.push(r.label);state.worries=state.worries.slice(-50);sessWords.push(r.label)}
  if(r.el){r.el.remove();r.el=null}current=null;
- lastSmashed=t;const wasMulti=batch.length>1;batch=batch.filter(x=>x!==t&&x.rock);const more=batch.length>0;popWord(t.pos,!more?LN().fin:pickR(LN().pop),!more);lastRock={label:r.label,cat:r.cat};if(firstTime)setTimeout(()=>newBanner(ZH?cat[8]:cat[9]),500);if(!more)endSeq(cat)
- setTimeout(async()=>{await bloomTile(t,false,info);setCount();save();if(!firstTime&&prev)afterCalm(()=>(now-prev.v.d>72e6&&prev.v.w&&!prev.v.f?askPrev(prev,cat):echoPrev(prev,cat)));
+ lastSmashed=t;const wasMulti=batch.length>1;batch=batch.filter(x=>x!==t&&x.rock);const more=batch.length>0;popWord(t.pos,!more?LN().fin:pickR(LN().pop),!more);if(more&&sess)setTimeout(()=>wline(pickNew(LN().brk),1500),300);lastRock={label:r.label,cat:r.cat};if(firstTime)setTimeout(()=>newBanner(ZH?cat[8]:cat[9]),500);if(!more)endSeq(cat)
+ setTimeout(async()=>{await bloomTile(t,false,info);setCount();save();if(!firstTime&&prev&&!sess&&(!state.lastEcho||dayKey(state.lastEcho)!==dayKey(now))){state.lastEcho=now;afterCalm(()=>(now-prev.v.d>72e6&&prev.v.w&&!prev.v.f?askPrev(prev,cat):echoPrev(prev,cat)))}
   setTimeout(sBloom,250);t.plants.forEach((_,i)=>setTimeout(()=>sPop(i),450+i*120));
   await maybeAnimal();syncFlies();
   if(more){focus(batch[0])}else{focus(null);afterCalm(()=>setTimeout(async()=>{await growTo(3,1);const n=wildTiles().find(x=>x.rock.label)||nextWild();if(n&&!current)focus(n)},700))}},350)}
-async function maybeAnimal(){const b=bloomedCount();for(const a of ANIMALS){if(b>=a[2]&&!animals.find(x=>x.file===a[0])){await spawnAnimal(a);afterCalm(()=>discA(a));}}}
+async function maybeAnimal(){await herdUpdate(false)}
 const animals=[];
 async function spawnAnimal([file,h],quiet){const g=await load(file);const sc=g.scene;prep(sc);const m=fit(sc,{h});
  const bl=[...tiles.values()].filter(t=>t.bloom&&!t.water);const t=bl[Math.floor(Math.random()*bl.length)]||[...tiles.values()][0];
@@ -894,17 +916,67 @@ async function spawnAnimal([file,h],quiet){const g=await load(file);const sc=g.s
  const act=mixer.clipAction(clip);act.play();const A={file,m,mixer,act,eat:eat&&mixer.clipAction(eat),walk:mixer.clipAction(g.animations.find(a=>/\|Walk$/.test(a.name))||clip),t:0,target:null,mode:'idle',next:2+Math.random()*4};
  animals.push(A);if(!quiet){m.scale.multiplyScalar(.001);const s0=m.scale.x*1000;tween(600,k=>m.scale.setScalar(Math.max(.001,s0*easeOutBack(k))))}}
 function animalAI(A,dt){A.next-=dt;
- if(A.mode==='walk'&&A.target){const d=A.target.clone().sub(A.m.position);d.y=0;const L=d.length();if(L<.05){A.mode='idle';A.walk.fadeOut(.3);(Math.random()<.5&&A.eat?A.eat:A.act).reset().fadeIn(.3).play();A.next=3+Math.random()*5;return}
+ if(A.mode==='walk'&&A.target){const d=A.target.clone().sub(A.m.position);d.y=0;const L=d.length();if(L<.05){A.mode='idle';A.walk.fadeOut(.3);(Math.random()<.72&&A.eat?A.eat:A.act).reset().fadeIn(.3).play();A.next=4+Math.random()*6;return}
   d.normalize();A.m.position.addScaledVector(d,dt*.45);{let nt=null,bd=9;for(const t of tiles.values()){const dd=(t.pos.x-A.m.position.x)**2+(t.pos.z-A.m.position.z)**2;if(dd<bd){bd=dd;nt=t}}if(nt)A.m.position.y+=((nt.dy||0)-A.m.position.y)*Math.min(1,dt*8)}const want=Math.atan2(d.x,d.z);A.m.rotation.y+=((want-A.m.rotation.y+Math.PI*3)%(Math.PI*2)-Math.PI)*Math.min(1,dt*6)}
  else if(A.next<0){const bl=[...tiles.values()].filter(t=>t.bloom&&!t.water);if(!bl.length)return;const t=bl[Math.floor(Math.random()*bl.length)];A.target=t.pos.clone().add(new THREE.Vector3((Math.random()-.5)*.8,0,(Math.random()-.5)*.8));A.mode='walk';A.act.fadeOut(.3);A.eat&&A.eat.fadeOut(.3);A.walk.reset().fadeIn(.3).play()}}
+
+// ---------- garden life: herd with different coats, rare visitors, butterflies ----------
+const COAT=[[[1,1,1],[.84,.76,.68],[1.08,.98,.88]],[[1,1,1],[1,.9,.74],[.62,.48,.38],[.4,.34,.31]],[[1,1,1],[.8,.52,.36],[.34,.3,.3],[1,.86,.6]],[[1,1,1],[.8,.72,.64]]];
+// [species index, flowers needed, coat]
+const HERD=[[0,3,0],[1,6,0],[2,10,0],[3,15,0],[1,20,2],[0,26,1],[2,32,1],[1,40,3],[2,48,2],[0,56,2]];
+function coatAnimal(sc,mul){sc.traverse(o=>{if(!o.isMesh||!o.material)return;const ms=Array.isArray(o.material)?o.material:[o.material];const nm=ms.map(m=>{const c=m.clone();if(c.color){const l=c.color.r*.3+c.color.g*.59+c.color.b*.11;if(l>.12)c.color.setRGB(Math.min(1,c.color.r*mul[0]),Math.min(1,c.color.g*mul[1]),Math.min(1,c.color.b*mul[2]))}return c});o.material=Array.isArray(o.material)?nm:nm[0];o.castShadow=false})}
+const herdOn=new Set();
+async function spawnHerd(hi,quiet){if(herdOn.has(hi))return;herdOn.add(hi);const [si,,cv]=HERD[hi];const a=ANIMALS[si];const g=await load(a[0]);const sc=SkeletonUtils.clone(g.scene);prep(sc);const m=fit(sc,{h:a[1]*(cv?.92+((hi*37)%10)/60:1)});
+ coatAnimal(sc,COAT[si][cv%COAT[si].length]);
+ const bl=[...tiles.values()].filter(t=>t.bloom&&!t.water);const t=bl[Math.floor(Math.random()*bl.length)]||[...tiles.values()][0];
+ m.position.copy(t.pos).add(new THREE.Vector3((Math.random()-.5)*.6,t.dy||0,(Math.random()-.5)*.6));m.rotation.y=Math.random()*6.28;world.add(m);attachBlob(m,a[1]*.45,.3);
+ const mixer=new THREE.AnimationMixer(sc);const clip=g.animations.find(x=>/Idle$|\|Idle$/.test(x.name))||g.animations[0];const eat=g.animations.find(x=>/Eating/.test(x.name));
+ const act=mixer.clipAction(clip);act.play();const A={file:a[0],hi,m,mixer,act,eat:eat&&mixer.clipAction(eat),walk:mixer.clipAction(g.animations.find(x=>/\|Walk$/.test(x.name))||clip),t:0,target:null,mode:'idle',next:2+Math.random()*4};
+ animals.push(A);if(!quiet){m.scale.multiplyScalar(.001);const s0=m.scale.x*1000;tween(600,k=>m.scale.setScalar(Math.max(.001,s0*easeOutBack(k))))}}
+async function herdUpdate(quiet){const b=bloomedCount();for(let i=0;i<HERD.length;i++){if(b>=HERD[i][1]&&!herdOn.has(i)){const first=!HERD.slice(0,i).some(h=>h[0]===HERD[i][0]);await spawnHerd(i,quiet);if(!quiet&&first){const a=ANIMALS[HERD[i][0]];afterCalm(()=>newBanner(ZH?a[3]:a[4],T.res,'🦌'))}}}}
+// visitors
+const VIS=[['rabbit','小兔子','Bunny','🐇'],['bird','小鸟','Little bird','🐦'],['fox','狐狸','Fox','🦊']];
+function buildRabbit(c=0xF1EADF){const b=mkB();b.ball(0,.11,0,.11,c,1,.85);b.ball(0,.2,.1,.075,c,1,1);for(const s of[-1,1]){b.petal(s*.03,.25,.1,s*.15,1.35,.035,.13,.02,c,5);b.ball(s*.035,.215,.165,.012,0x2B2A26,-1)}b.ball(0,.13,-.11,.035,0xFFFFFF,0);b.ball(0,.2,.175,.012,0xF4A6B8,-1);const m=new THREE.Mesh(b.geo(),FMAT);m.castShadow=false;const g=new THREE.Group();g.add(m);return g}
+function buildBird(c=0x7FB6E8){const g=new THREE.Group();const b=mkB();b.ball(0,0,0,.06,c,1,.8);b.ball(0,.045,.05,.04,c,1,1);b.cyl(0,.045,.1,.0,.012,.03,0xF2B21E,4,false,1.57);b.petal(0,0,-.05,3.14,.2,.04,.07,.01,c,4);b.ball(.022,.055,.07,.007,0x2B2A26,-1);b.ball(-.022,.055,.07,.007,0x2B2A26,-1);
+ g.add(new THREE.Mesh(b.geo(),FMAT));const wm=new THREE.MeshStandardMaterial({color:c,side:THREE.DoubleSide,flatShading:true});const wg=new THREE.PlaneGeometry(.11,.06);wg.translate(.055,0,0);for(const s of[-1,1]){const w=new THREE.Mesh(wg,wm);w.rotation.x=-Math.PI/2;w.scale.x=s;w.position.y=.02;g.add(w)}g.userData.wings=[g.children[1],g.children[2]];return g}
+let visit=null,visT=40+Math.random()*40;
+function greenTiles(){return [...tiles.values()].filter(t=>t.bloom&&!t.water)}
+async function startVisit(){const night=document.body.classList.contains('night');const G=greenTiles();if(G.length<3)return;
+ const type=night?(Math.random()<.6?'fox':null):(Math.random()<.55?'rabbit':'bird');if(!type)return;let obj,mixer=null;
+ if(type==='fox'){const g=await load(Q+'a_Fox.glb');const sc=SkeletonUtils.clone(g.scene);prep(sc);obj=fit(sc,{h:.42});sc.traverse(o=>{if(o.isMesh)o.castShadow=false});mixer=new THREE.AnimationMixer(sc);const cl=g.animations.find(x=>/\|Walk$/.test(x.name))||g.animations[0];mixer.clipAction(cl).play();attachBlob(obj,.2,.28)}
+ else if(type==='rabbit'){obj=buildRabbit([0xF1EADF,0xB89878,0x8E7A6A][Math.floor(Math.random()*3)]);obj.add(blobShadow(.13,.28))}
+ else obj=buildBird([0x7FB6E8,0xF2A65A,0xE86F6F,0xA6C86A][Math.floor(Math.random()*4)]);
+ const pts=[];const start=G[Math.floor(Math.random()*G.length)];pts.push(start);for(let i=0;i<3;i++){const last=pts[pts.length-1];const nb=G.filter(t=>t!==last&&t.pos.distanceTo(last.pos)<2.3);if(!nb.length)break;pts.push(nb[Math.floor(Math.random()*nb.length)])}
+ const path=pts.map(t=>t.pos.clone().add(new THREE.Vector3((Math.random()-.5)*.7,t.dy||0,(Math.random()-.5)*.7)));
+ if(type==='bird'){const p0=path[0].clone();path.unshift(p0.clone().add(new THREE.Vector3(-6,5,-3)));path.push(path[path.length-1].clone().add(new THREE.Vector3(6,5,-2)))}
+ obj.position.copy(path[0]);obj.scale.setScalar(.001);world.add(obj);visit={type,obj,mixer,path,i:0,t:0,stay:0,phase:'in'};
+ const seen=state.seenV||(state.seenV=[]);if(!seen.includes(type)){seen.push(type);save();const v=VIS.find(x=>x[0]===type);newBanner(ZH?v[1]:v[2],T.visitor,v[3])}}
+function visitTick(dt,now){if(!visit){visT-=dt;if(visT<0){visT=60+Math.random()*60;if(!sess&&!calming&&!introOn&&!waterT)startVisit()}return}
+ const V=visit,o=V.obj;if(V.mixer)V.mixer.update(dt);
+ const tgtS=V.phase==='out'?0:1;const s=o.scale.x+(tgtS-o.scale.x)*Math.min(1,dt*4);o.scale.setScalar(Math.max(.001,s));
+ if(V.phase==='out'){if(s<.02){world.remove(o);visit=null}return}
+ const a=V.path[V.i],b=V.path[V.i+1];if(!b){V.phase='out';return}
+ if(V.stay>0){V.stay-=dt;if(V.type==='bird'){o.position.y=a.y+Math.abs(Math.sin(now/120))*.015}return}
+ const seg=a.distanceTo(b);const speed=V.type==='bird'?(V.i===0||V.i===V.path.length-2?3.2:1.2):V.type==='fox'?.55:.9;V.t+=dt*speed/Math.max(.01,seg);const k=Math.min(1,V.t);
+ o.position.lerpVectors(a,b,k);if(V.type==='rabbit')o.position.y+=Math.abs(Math.sin(k*Math.PI*Math.max(1,Math.round(seg/.45))))*.12;
+ if(V.type==='bird'){const fl=Math.sin(now/40)*.9;o.userData.wings[0].rotation.z=fl;o.userData.wings[1].rotation.z=-fl}
+ const d=b.clone().sub(a);o.rotation.y=Math.atan2(d.x,d.z);
+ if(k>=1){V.i++;V.t=0;V.stay=V.type==='rabbit'?.6+Math.random()*1.5:V.type==='bird'&&V.i<V.path.length-1?3+Math.random()*3:0}}
+// butterflies near flowers (daytime)
+const BF=[];function bfTick(dt,now){const night=document.body.classList.contains('night');const G=greenTiles();const want=night?0:Math.min(6,Math.floor(G.length/4));
+ while(BF.length<want){const g=new THREE.Group();const c=[0xFF9EC4,0xFFD54A,0xFFFFFF,0xB9A6F5,0x8EC3FA][BF.length%5];const wm=new THREE.MeshStandardMaterial({color:c,side:THREE.DoubleSide,roughness:.7});const wg=new THREE.CircleGeometry(.05,7);wg.translate(.05,0,0);
+  for(const sd of[-1,1]){const w=new THREE.Mesh(wg,wm);w.rotation.x=-Math.PI/2;w.scale.set(sd,1.3,1);g.add(w)}g.userData={t:null,ph:Math.random()*6,next:0};world.add(g);BF.push(g)}
+ while(BF.length>want){world.remove(BF.pop())}
+ for(const g of BF){const u=g.userData;u.next-=dt;if(!u.t||u.next<0){u.t=G[Math.floor(Math.random()*G.length)];u.next=8+Math.random()*8}if(!u.t)continue;u.ph+=dt*1.4;
+  const c=u.t.pos;const want2=new THREE.Vector3(c.x+Math.cos(u.ph)*.4,.45+(u.t.dy||0)+Math.sin(u.ph*2.3)*.12,c.z+Math.sin(u.ph*1.3)*.4);g.position.lerp(want2,Math.min(1,dt*1.5));g.rotation.y=-u.ph;const fl=Math.sin(now/45)*1.1;g.children[0].rotation.z=fl;g.children[1].rotation.z=-fl}}
 
 const NB=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];let growing=null;
 async function growLand(n){if(DEMO||n<=0)return[];const added=[];const bis=new Set([...tiles.values()].map(t=>t.bi));
  for(let i=0;i<n;i++){const L=new Set(state.land);const cand=new Map();
   for(const k of L){const [q,r]=k.split(',').map(Number);for(const [dq,dr] of NB){const kk=key(q+dq,r+dr);if(L.has(kk))continue;const c=cand.get(kk)||{q:q+dq,r:r+dr,adj:0};c.adj++;cand.set(kk,c)}}
   const arr=[...cand.values()].map(c=>({...c,s:hd(c.q,c.r)-c.adj*.35+Math.random()*.8})).sort((a,b)=>a.s-b.s);const c=arr[0];if(!c)break;
-  const k=key(c.q,c.r);state.land.push(k);const water=!state.pond&&state.land.length>=10&&hd(c.q,c.r)>=2;if(water)state.pond=k;
-  const t=await addTile(c.q,c.r,water);if(water){t.bloom=true;const l=await model(KK+'waterlily_A.gltf',{w:.7});l.position.y=-.12;t.group.add(l)}else await addRock(t);
+  const k=key(c.q,c.r);state.land.push(k);const water=state.land.length>=8&&state.ponds.length<Math.floor(state.land.length/6)&&hd(c.q,c.r)>=1&&!NB.some(([dq,dr])=>state.ponds.includes(key(c.q+dq,c.r+dr)));if(water){state.ponds.push(k);state.pond=state.pond||k}
+  const t=await addTile(c.q,c.r,water);if(water){t.bloom=true;await pondDeco(t);addFish(t)}else await addRock(t);
   const y1=t.dy;t.group.position.y=-3;tween(750,x=>t.group.position.y=-3+(y1+3)*easeOutBack(x),null,i*260);setTimeout(()=>tone(523+i*120,.25,.05,'triangle'),i*260+300);added.push(t)}
  if(!added.length)return added;const nb=added.map(t=>t.bi).find(b=>!bis.has(b));if(nb&&T.grewB&&T.grewB[nb])toast(T.grewB[nb]);
  radius=landR();save();setCount();await underside();frame(current&&current.rock?current.pos:null);placeIslets();return added}
@@ -925,13 +997,13 @@ async function underside(){if(under)world.remove(under);const g=new THREE.Group(
   b.cyl(p.x,-.6+dy-h/2,p.z,.96,.3,h,(q+r)%2?0x9A6436:0x8C5B31,6);
   NB.forEach(([dq,dr],e)=>{if(L.has(key(q+dq,r+dr))||hrand(q,r,10+e)>.4)return;const m=hexPos(dq,dr).multiplyScalar(.47);const vl=.35+hrand(q,r,20+e)*.7;b.cyl(p.x+m.x,-.55+dy-vl/2,p.z+m.z,.035,.022,vl,0x5DBB45,5);b.ball(p.x+m.x,-.55+dy-vl,p.z+m.z,.075,0x6DC84E,0)})}
  const um=new THREE.Mesh(b.geo(),FMAT);um.receiveShadow=true;g.add(um);
- const pond=[...tiles.values()].find(t=>t.water);let pdir=null;if(pond){let best=-9;for(const [dq,dr] of NB){if(L.has(key(pond.q+dq,pond.r+dr)))continue;const v=hexPos(dq,dr).normalize();const sc=v.dot(pond.pos.clone().setY(0).normalize())+(pond.pos.lengthSq()<.01?1:0);if(sc>best){best=sc;pdir=v}}}
+ foam.length=0;for(const pond of [...tiles.values()].filter(t=>t.water)){let pdir=null;{let best=-9;for(const [dq,dr] of NB){if(L.has(key(pond.q+dq,pond.r+dr)))continue;const v=hexPos(dq,dr).normalize();const sc=v.dot(pond.pos.clone().setY(0).normalize())+(pond.pos.lengthSq()<.01?1:0);if(sc>best){best=sc;pdir=v}}}
  if(pond&&pdir){const dir=pdir;const edge=pond.pos.clone().add(dir.clone().multiplyScalar(.95));
   const c=document.createElement('canvas');c.width=64;c.height=256;const cx=c.getContext('2d');cx.fillStyle='#2FA8EE';cx.fillRect(0,0,64,256);cx.fillStyle='rgba(190,235,255,.9)';for(let i=0;i<14;i++){cx.fillRect(Math.random()*56,Math.random()*256,4+Math.random()*6,20+Math.random()*40)}
-  const tex=new THREE.CanvasTexture(c);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(1,2);fallTex=tex;
-  const fall=new THREE.Mesh(new THREE.PlaneGeometry(.7,3.2),new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:1,side:THREE.DoubleSide}));fall.position.set(edge.x,-1.6,edge.z);fall.lookAt(edge.x+dir.x*5,-1.6,edge.z+dir.z*5);g.add(fall);
+  const tex=new THREE.CanvasTexture(c);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(1,2);fallTex=fallTex||tex;
+  const fall=new THREE.Mesh(new THREE.PlaneGeometry(.7,3.2),new THREE.MeshBasicMaterial({map:fallTex,transparent:true,opacity:1,side:THREE.DoubleSide}));fall.position.set(edge.x,-1.6,edge.z);fall.lookAt(edge.x+dir.x*5,-1.6,edge.z+dir.z*5);g.add(fall);
   const lip=new THREE.Mesh(new THREE.BoxGeometry(.55,.06,.35),new THREE.MeshBasicMaterial({color:0x8FDcff}));lip.position.set(edge.x-dir.x*.1,-.04,edge.z-dir.z*.1);lip.lookAt(edge.x+dir.x*5,-.04,edge.z+dir.z*5);g.add(lip);
-  const foamG=new THREE.SphereGeometry(.07,8,6),foamM=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.85});for(let i=0;i<10;i++){const f=new THREE.Mesh(foamG,foamM);f.userData={o:Math.random()*3};f.position.set(edge.x+(Math.random()-.5)*.5,-3.2,edge.z);g.add(f);foam.push(f)}}
+  const foamG=new THREE.SphereGeometry(.07,8,6),foamM=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.85});for(let i=0;i<10;i++){const f=new THREE.Mesh(foamG,foamM);f.userData={o:Math.random()*3};f.position.set(edge.x+(Math.random()-.5)*.5,-3.2,edge.z);g.add(f);foam.push(f)}}}
  world.add(g);under=g;return g}
 let fallTex=null;const foam=[];
 async function _oldUnderside(){const n=radius;const g=new THREE.Group();const R0=(n+.55)*2.0;
@@ -967,31 +1039,32 @@ renderer.domElement.addEventListener('pointerdown',e=>{ac();panV.set(0,0,0);cons
  if(PTR.size>=2){pinch0=pdist();zoom0=uZoom;return}
  // in the middle of smashing: hit right away, no waiting
  if(sess&&current&&current.rock&&current.rock.label){p.done=true;tapAt(e.clientX,e.clientY)}});
-function tapAt(cx,cy){if(waterT){waterTap();return}
+function tapAt(cx,cy){if(waterT||introOn)return;
  ndc.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);ray.setFromCamera(ndc,camera);
  const W=wildTiles();let pt=null;const hitR=ray.intersectObjects(W.map(t=>t.rock.holder),true)[0];
  if(hitR)pt=W.find(t=>{let o=hitR.object;while(o){if(o===t.rock.holder)return true;o=o.parent}return false})||null;
  if(!pt){let bd=1e9;for(const t of W){const q=project(t.pos.clone().setY(.45+world.position.y));const d=Math.hypot(q.x-cx,q.y-cy);if(d<bd){bd=d;pt=t}}if(bd>Math.max(46,innerWidth*.11))pt=null}
  if(!pt&&sess&&current&&current.rock&&current.rock.label&&uZoom<1.04)pt=current;
  if(!pt){const hs=[...tiles.values()].filter(t=>t.bloom&&!t.water);const hb=ray.intersectObjects(hs.map(t=>t.group),true)[0];
-  if(hb){const t=hs.find(t=>{let o=hb.object;while(o){if(o===t.group)return true;o=o.parent}return false});if(t&&tileCard(t))return}const nw=performance.now();if(nw-lastTapT<320)resetView();lastTapT=nw;return}
+  if(hb){const t=hs.find(t=>{let o=hb.object;while(o){if(o===t.group)return true;o=o.parent}return false});if(t&&!sess&&!calming&&!breathing&&performance.now()-lastHitT>1500&&!$('echo').classList.contains('on')&&tileCard(t))return}const nw=performance.now();if(nw-lastTapT<320)resetView();lastTapT=nw;return}
  if(pt!==current)focus(pt);
  hit()}
 let batch=[],joyMode=false;
 function setMode(j){j=false;joyMode=j;$('mode').style.display='none';$('worry').style.display=j?'':'none';$('pickbtn').style.display=j?'none':'';$('pickbtn').textContent=T.pickbtn;$('go').style.display=j?'':'none';const m=$('mode');m.textContent=j?T.mJoy:T.mWorry;m.classList.toggle('joy',j);$('worry').placeholder=j?T.phJoy:T.ph;$('go').lastChild.textContent=j?T.goJoy:T.go}
 $('mode').addEventListener('click',()=>setMode(!joyMode));
+$('waterbtn').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();waterTap()});
 $('worry').addEventListener('focus',()=>{$('priv').querySelector('span').textContent=T.priv;$('priv').classList.add('on')});
 $('worry').addEventListener('blur',()=>setTimeout(()=>$('priv').classList.remove('on'),200));
 const joyOn=new Set();
 async function joyFlower(k,anim,tg){const t=tiles.get(k);if(!t)return;const G=GFL[tg]||GFL.none;const m=flowerMesh(G[3],G[3]==='sak'?.62:G[3]==='sun'?.55:.4,(t.joyN||0),0,false);m.traverse(o=>o.userData.nobake=true);
  const n=(t.joyN=(t.joyN||0)+1);const a=n*2.1;m.position.set(Math.cos(a)*.45,t.water?-.12:0,Math.sin(a)*.45);t.group.add(m);
  if(anim==='water'){m.scale.setScalar(.001);tween(500,x=>m.scale.setScalar(Math.max(.001,.22*easeOutBack(x))));frame(t.pos);
-  return new Promise(res=>{waterT={m,t,n:0,need:4,res};toast(T.waterTip);waterT.to=setTimeout(()=>waterDone(),14000)})}
+  return new Promise(res=>{waterT={m,t,n:0,need:4,res};const B=$('waterbtn');B.querySelector('span').textContent=T.waterB;B.classList.add('on');toast(T.waterTip);waterT.to=setTimeout(()=>waterDone(),20000)})}
  if(anim){m.scale.setScalar(.001);grow(m,0);sparkle(t.pos,30);shock(t.pos);[659,784,988,1319].forEach((f,i)=>tone(f,.3,.08,'sine',i*.08))}}
-let waterT=null;
+let waterT=null;const _wb=new THREE.Vector3();
 function waterTap(){const W=waterT;if(!W)return;W.n++;const k=.22+.78*Math.min(1,W.n/W.need);const s0=W.m.scale.x;tween(380,x=>W.m.scale.setScalar(s0+(k-s0)*easeOutBack(x)));
  const wp=W.m.getWorldPosition(new THREE.Vector3());wp.y+=.5;burst(wp,8,1.2,0x7CCBFF,.6);tone(880+W.n*110,.12,.05,'sine');hbuzz('LIGHT');if(W.n>=W.need)waterDone()}
-function waterDone(){const W=waterT;if(!W)return;waterT=null;clearTimeout(W.to);const s0=W.m.scale.x;tween(300,x=>W.m.scale.setScalar(s0+(1-s0)*x));sparkle(W.t.pos,34);shock(W.t.pos);[659,784,988,1319].forEach((f,i)=>tone(f,.3,.08,'sine',i*.08));hbuzz('MEDIUM');setTimeout(()=>{frame(null);W.res()},700)}
+function waterDone(){const W=waterT;if(!W)return;waterT=null;$('waterbtn').classList.remove('on');clearTimeout(W.to);const s0=W.m.scale.x;tween(300,x=>W.m.scale.setScalar(s0+(1-s0)*x));sparkle(W.t.pos,34);shock(W.t.pos);[659,784,988,1319].forEach((f,i)=>tone(f,.3,.08,'sine',i*.08));hbuzz('MEDIUM');setTimeout(()=>{frame(null);W.res()},700)}
 function joyTile(){const all=[...tiles.values()];const bl=all.filter(t=>t.bloom&&!t.water).sort((a,b)=>(a.joyN||0)-(b.joyN||0));return bl[0]||null}
 async function petalTile(){if(!wildTiles().some(t=>!t.rock.label))await growLand(1);const w=wildTiles().filter(t=>!t.rock.label).sort((a,b)=>a.pos.length()-b.pos.length())[0];if(!w)return [...tiles.values()].find(t=>t.water)||null;
  const r=w.rock;w.group.remove(r.holder);w.group.remove(r.weeds);w.rock=null;if(r.el){r.el.remove();r.el=null}if(current===w)current=null;
@@ -1236,7 +1309,8 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;GU.t.value=no
  for(let i=rings.length-1;i>=0;i--){const R=rings[i];R.t+=dt*1.6;R.m.scale.setScalar(1+R.t*4);R.m.material.opacity=1-R.t;if(R.t>=1){scene.remove(R.m);rings.splice(i,1)}}
  for(const c of clouds){c.position.x+=c.userData.v*dt;if(c.position.x>18)c.position.x=-18}
  for(const g of islets){g.position.y=g.userData.y0+Math.sin(now/2600+g.userData.ph)*.6;g.rotation.y+=dt*.02}
- for(const A of animals){A.mixer.update(dt);animalAI(A,dt)}
+ if(waterT){const B=$('waterbtn');const wp=waterT.m.getWorldPosition(_wb);wp.y+=.75;const q=project(wp);B.style.transform=`translate(${Math.round(q.x)}px,${Math.round(q.y)}px) translate(-50%,-100%)`}
+ for(const A of animals){A.mixer.update(dt);animalAI(A,dt)}visitTick(dt,now);bfTick(dt,now);
  // idle rock breathing for current target
  if(current&&current.rock){const s=1+Math.sin(now/260)*.015;if(!tweens.length)current.rock.holder.scale.set(s,1/s,s)}
  world.position.y=Math.sin(now/1800)*.06;
@@ -1253,9 +1327,9 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;GU.t.value=no
  for(const t of tiles.values()){const r=t.rock;if(!r||!r.label)continue;if(!r.el){r.el=document.createElement('div');r.el.className='lab';r.el.textContent=r.label;document.body.appendChild(r.el);requestAnimationFrame(()=>r.el&&r.el.classList.add('on'))}
   const p=project(t.pos.clone().setY(1.25+world.position.y));r.el.style.left=p.x+'px';r.el.style.top=p.y+'px';r.el.classList.toggle('cur',t===current)}
  {const P=$('pring');if(current&&current.rock&&P.classList.contains('on')){const q=project(current.pos.clone().setY(.5+world.position.y));P.style.left=q.x+'px';P.style.top=q.y+'px'}else P.classList.remove('on')}
- loop.f=(loop.f||0)+1;{const q=(state.set||{}).q||'auto';if(q==='auto'&&fpsDrop<2&&dt>0){fpsAcc+=dt;fpsN++;if(fpsAcc>4){const fps=fpsN/fpsAcc;fpsAcc=0;fpsN=0;if(fps<40){fpsDrop++;applyQuality()}}}if(q==='low'&&loop.f%2){requestAnimationFrame(loop);return}}
+ loop.f=(loop.f||0)+1;{const q=(state.set||{}).q||'auto';if(q==='auto'&&fpsDrop<2&&dt>0){fpsAcc+=dt;fpsN++;if(fpsAcc>4){const fps=fpsN/fpsAcc;fpsAcc=0;fpsN=0;if(fps<40&&fpsDrop<3){fpsDrop++;applyQuality()}}}if(q==='low'&&loop.f%2){requestAnimationFrame(loop);return}}
  {const idle=!introOn&&performance.now()-lastIn>5000&&!sess&&!calming&&!waterT&&!breathing&&!tweens.length&&!PTR.size;if(idle&&loop.f%2){requestAnimationFrame(loop);return}}
-if(shadowDirty||loop.f%3===0){renderer.shadowMap.needsUpdate=true;shadowDirty=false}
+if(shadowDirty){renderer.shadowMap.needsUpdate=true;shadowDirty=false}
  if(introOn){introOn(dt);requestAnimationFrame(loop);return}
  renderer.render(scene,camera);requestAnimationFrame(loop)}
 
@@ -1268,15 +1342,16 @@ function endCalm(){onbAfter();webGate();if(!calming)return;calming=false;clearTi
 let lastSmashed=null,lastCat=['other'],seqN=0,lastBatch=1,sessWords=[],lastResp=null;
 function endSeq(cat){seqN++;lastCat=cat;const words=sessWords;sessWords=[];const multi=lastBatch>1;lastBatch=1;calming=true;
  if(!sess){setTimeout(endCalm,600);return}
- lastResp=sess?respondSess(sess):respond(words,cat);const S=sess;setTimeout(()=>afterCard(S),1500)}
+ lastResp=sess?respondSess(sess):respond(words,cat);const S=sess;save();setTimeout(()=>wline(lastResp.line,2600),350);setTimeout(()=>afterCard(S,true),3100)}
+function wline(txt,ms){const e=$('wline');e.textContent=txt;e.classList.add('on');tone(660,.2,.04,'sine');clearTimeout(wline.t);wline.t=setTimeout(()=>e.classList.remove('on'),ms)}
 let lastRock=null;
 function askReview(){if(DEMO)return;const now=Date.now();const RV=state.rv||(state.rv={n:0,t:0});if(RV.n>=3||now-RV.t<30*864e5||(state.dayset||[]).length<2)return;RV.n++;RV.t=now;save();
  setTimeout(()=>{try{const C=window.Capacitor;const P=C&&((C.Plugins&&C.Plugins.RGReview)||(C.registerPlugin&&C.registerPlugin('RGReview')));if(P&&P.request)P.request().catch(()=>{})}catch(e){}},1800)}
-function newBanner(name){const e=$('nb');e.innerHTML=`<i>🌸</i>${esc(T.newf)}：<b>${esc(name)}</b>`;e.classList.add('on');$('bookbtn').classList.add('new');[784,988,1319].forEach((f,i)=>tone(f,.3,.07,'sine',i*.08));clearTimeout(newBanner.t);newBanner.t=setTimeout(()=>e.classList.remove('on'),3800)}
-function afterCard(S){const e=$('echo');clearTimeout(card.t);sess=null;const line=(lastResp&&lastResp.line)||quoteFor(lastCat);lastResp=null;
+function newBanner(name,lab,ic){const e=$('nb');e.innerHTML=`<i>${ic||'🌸'}</i>${esc(lab||T.newf)}：<b>${esc(name)}</b>`;e.classList.add('on');$('bookbtn').classList.add('new');[784,988,1319].forEach((f,i)=>tone(f,.3,.07,'sine',i*.08));clearTimeout(newBanner.t);newBanner.t=setTimeout(()=>e.classList.remove('on'),3800)}
+function afterCard(S,noLine){const e=$('echo');clearTimeout(card.t);sess=null;const line=(lastResp&&lastResp.line)||quoteFor(lastCat);lastResp=null;
  if(!state.heard.some(h=>h.q===line)){state.heard.unshift({q:line,d:Date.now()});state.heard=state.heard.slice(0,60);save()}
  const J=(state.joys||[]).filter(j=>Date.now()-j.d>36e5);const jr=J.length&&Math.random()<.4?pickR(J):null;
- e.className='on bot';e.innerHTML=`<p class="ln">${esc(line)}</p>${jr?`<p class="jr">${esc(T.jarR.replace('{d}',fmtDate(jr.d)).replace('{w}',jr.x||jr.w))}</p>`:''}<b>${esc(T.nowQ)}</b><div class="wxa">${WX.map((w,i)=>`<button type="button" data-v="${i+1}">${w}</button>`).join('')}</div>`;
+ e.className='on bot';e.innerHTML=`${noLine?'':`<p class="ln">${esc(line)}</p>`}${jr?`<p class="jr">${esc(T.jarR.replace('{d}',fmtDate(jr.d)).replace('{w}',jr.x||jr.w))}</p>`:''}<b>${esc(T.nowQ)}</b><div class="wxa">${WX.map((w,i)=>`<button type="button" data-v="${i+1}">${w}</button>`).join('')}</div>`;
  let done=false;const close=(fn,ms=0)=>{clearTimeout(card.t);setTimeout(()=>{e.className='';setTimeout(fn||endCalm,400)},ms)};
  const fin=a=>{if(done)return;done=true;clearTimeout(card.t);const N=LN().now;if(!a){close();return}
   state.moods=state.moods||[];state.moods.unshift({t:S.tags,f:S.f,l:S.l,a,d:Date.now()});state.moods=state.moods.slice(0,60);for(const inf of S.infos||[])inf.a=a;save();
@@ -1304,11 +1379,11 @@ function showQuote(after){const q=$('quote'),r=lastResp||{head:'',line:quoteFor(
  const d0=r.head?500:0;[...txt].forEach((ch,i)=>{const sp=document.createElement('span');sp.textContent=ch===' '?'\u00a0':ch;sp.style.animationDelay=(d0+i*(ZH?90:45))+'ms';q.appendChild(sp)});
  q.classList.add('on');const dur=d0+[...txt].length*(ZH?90:45)+700+2600;setTimeout(()=>{q.classList.remove('on');setTimeout(after||endCalm,600)},dur)}
 const dayKey=d=>new Date(d).toDateString();
-function askStep(){if(state.lastAsk&&dayKey(state.lastAsk)===dayKey(Date.now())){endCalm();return}state.lastAsk=Date.now();save();
+function askStep(){if(state.lastAsk&&Date.now()-state.lastAsk<3*864e5){endCalm();return}state.lastAsk=Date.now();save();
  const S=$('step'),inp=S.querySelector('input');S.querySelector('b').textContent=T.stepq;inp.placeholder=T.stepph;inp.value='';S.querySelector('.ok').textContent=T.stepok;S.querySelector('.no').textContent=T.stepno;S.classList.add('on');
  const done=keep=>{const v=inp.value.trim();if(keep&&v){state.todos.unshift({t:v,d:Date.now(),x:0});state.todos=state.todos.slice(0,40);save();toast(ZH?'记下了，在图鉴里':'Saved in your garden book')}inp.blur();S.classList.remove('on');setTimeout(endCalm,400)};
  S.querySelector('.ok').onclick=()=>done(true);S.querySelector('.no').onclick=()=>done(false);inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();done(true)}}}
-function endBreath(){if(!breathing)return;breathing=false;if(Date.now()-breathe.t0>6000){state.breaths++;for(const b of BRES)if(state.breaths===b[1]){spawnBres(b[0]);afterCalm(()=>discB(b))}save()}breathe.reset&&breathe.reset();clearTimeout(endCalm.t);$('breath').classList.remove('on');setTimeout(askStep,500)}
+function endBreath(){if(!breathing)return;breathing=false;if(Date.now()-breathe.t0>6000){state.breaths++;for(const b of BRES)if(state.breaths===b[1]){spawnBres(b[0]);afterCalm(()=>newBanner(ZH?b[2]:b[3],T.bres,'🌿'))}save()}breathe.reset&&breathe.reset();clearTimeout(endCalm.t);$('breath').classList.remove('on');setTimeout(askStep,500)}
 function breathe(t){const B=$('breath'),ring=B.querySelector('.ring'),lab=B.querySelector('b');B.querySelector('small').textContent=T.skip;B.classList.add('on');breathe.t0=Date.now();
  const hero=t&&t.hero,s0=hero?hero.scale.x:1;breathe.reset=()=>{if(hero){const a=hero.scale.x;tween(600,k=>hero.scale.setScalar(a+(s0-a)*k))}};const steps=[[T.b1,1.15,2000],[T.b2,1.3,1000],[T.b3,.6,5000]];let i=0,round=0;
  const go=()=>{if(!breathing)return;const [txt,sc,ms]=steps[i];lab.textContent=txt;ring.style.transitionDuration=ms+'ms';ring.style.transform=`scale(${sc*.85})`;
@@ -1507,11 +1582,11 @@ $('post').addEventListener('click',e=>{if(e.target.tagName!=='IMG')$('post').cla
 
 // ---------- more life: fish, birds, seasons, fireflies ----------
 const fishes=[];
-async function addFish(){const pond=[...tiles.values()].find(t=>t.water);if(!pond)return;
- 
- for(const [f,i] of [[Q+'c_Koi.glb',0],[Q+'c_Goldfish.glb',1],[Q+'c_Koi.glb',2]]){const g=await load(f);const sc=SkeletonUtils.clone(g.scene);prep(sc,{shadow:false});const m=fit(sc,{w:.42});
+async function pondDeco(t){const l=await model(KK+'waterlily_A.gltf',{w:.7});l.position.set(.12,-.12,.1);l.rotation.y=t.q*1.3;t.group.add(l);const h=hrand(t.q,t.r,3);if(h>.35){const l2=await model(KK+'waterlily_A.gltf',{w:.38});l2.position.set(-.38,-.12,-.22);l2.rotation.y=h*6;t.group.add(l2)}}
+async function addFish(only){const P=only?[only]:[...tiles.values()].filter(t=>t.water);for(const pond of P){
+ for(const [f,i] of (pond===P[0]&&!only?[[Q+'c_Koi.glb',0],[Q+'c_Goldfish.glb',1],[Q+'c_Koi.glb',2]]:[[hrand(pond.q,pond.r,5)<.5?Q+'c_Goldfish.glb':Q+'c_Koi.glb',0],[Q+'c_Koi.glb',1]])){const g=await load(f);const sc=SkeletonUtils.clone(g.scene);prep(sc,{shadow:false});const m=fit(sc,{w:.42});
   const mixer=new THREE.AnimationMixer(sc);const cl=g.animations.find(a=>/Swimming_Normal/.test(a.name))||g.animations[0];mixer.clipAction(cl).play();
-  m.userData={c:pond.pos.clone(),a:i*2.1,r:.32+i*.1,sp:.5+i*.15};pond.group.add(m);m.position.y=-.38-i*.06;fishes.push({m,mixer,pond})}}
+  m.userData={c:pond.pos.clone(),a:i*2.1,r:.32+i*.1,sp:.5+i*.15};pond.group.add(m);m.position.y=-.38-i*.06;fishes.push({m,mixer,pond})}}}
 const birds=[];let birdT=8;
 function flock(){const n=3+Math.floor(Math.random()*3);const y=4.5+Math.random()*1.5,z=-6+Math.random()*4,dir=Math.random()<.5?1:-1;
  for(let i=0;i<n;i++){const g=new THREE.Group();const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute([0,0,0,-.22,0,-.08,-.04,0,.06],3));
@@ -1549,13 +1624,14 @@ let rimL=null,L0=null;
 function applyTod(tod){if(!L0)L0={hi:hemi.intensity,hc:hemi.color.getHex(),hg:hemi.groundColor.getHex(),si:sun.intensity,sc:sun.color.getHex()};
  document.body.classList.remove('dawn','day','dusk','night');document.body.classList.add(tod);
  hemi.intensity=L0.hi;hemi.color.setHex(L0.hc);hemi.groundColor.setHex(L0.hg);sun.intensity=L0.si;sun.color.setHex(L0.sc);if(!rimL){rimL=new THREE.DirectionalLight(0xFFD49A,.7);rimL.position.set(5,3,-8);scene.add(rimL)}rimL.visible=tod==='night';
- if(tod==='night'){hemi.intensity=1.15;hemi.color.setHex(0xC4CCFF);hemi.groundColor.setHex(0x6E8F5A);sun.intensity=1.55;sun.color.setHex(0xE2E8FF)}else if(tod==='dawn'){sun.color.setHex(0xFFE0C8);hemi.color.setHex(0xFFF1E6)}else if(tod==='dusk'){sun.color.setHex(0xFFC9A0);sun.intensity=1.9;hemi.color.setHex(0xFFE6DA)}
- if(scene.fog)scene.fog.color.setHex({night:0x4E5BB8,dawn:0xFFE2CC,day:0xD7EDF3,dusk:0xF8C4AE}[tod]||0xD7EDF3);shadowDirty=true}
+ if(tod==='night'){hemi.intensity=1.45;hemi.color.setHex(0xD2DCFF);hemi.groundColor.setHex(0x7FA068);sun.intensity=1.8;sun.color.setHex(0xEAF0FF)}else if(tod==='dawn'){sun.color.setHex(0xFFE0C8);hemi.color.setHex(0xFFF1E6)}else if(tod==='dusk'){sun.color.setHex(0xFFC9A0);sun.intensity=1.9;hemi.color.setHex(0xFFE6DA)}
+ if(scene.fog)scene.fog.color.setHex({night:0x6A86C4,dawn:0xFFE2CC,day:0xD7EDF3,dusk:0xF8C4AE}[tod]||0xD7EDF3);shadowDirty=true}
 let fpsAcc=0,fpsN=0,fpsDrop=0;
-function applyQuality(){const q=(state.set||{}).q||'auto';const dpr=Math.min(devicePixelRatio,2);
- if(q==='low'){renderer.setPixelRatio(1);sun.castShadow=false}else{renderer.setPixelRatio(q==='auto'&&fpsDrop?Math.max(1,dpr-.5*fpsDrop):dpr);sun.castShadow=!(q==='auto'&&fpsDrop>=2)}
+function applyQuality(){const q=(state.set||{}).q||'auto';const dpr=Math.min(devicePixelRatio,3);
+ if(GRASS.mesh)GRASS.mesh.visible=!(q==='low'||(q==='auto'&&fpsDrop>=1));
+ if(q==='low'){renderer.setPixelRatio(Math.min(dpr,1.5));sun.castShadow=false}else{const lv=q==='auto'?fpsDrop:0;renderer.setPixelRatio(lv>=3?Math.min(dpr,1.5):lv>=2?Math.min(dpr,2):dpr);sun.castShadow=lv<3}
  renderer.setSize(innerWidth,innerHeight);shadowDirty=true}
-function addIslets(tod){const fogC={night:0x4E5BB8,dawn:0xFFE2CC,day:0xD7EDF3,dusk:0xF8C4AE}[tod]||0xD7EDF3;scene.fog=new THREE.Fog(fogC,45,135);
+function addIslets(tod){const fogC={night:0x6A86C4,dawn:0xFFE2CC,day:0xD7EDF3,dusk:0xF8C4AE}[tod]||0xD7EDF3;scene.fog=new THREE.Fog(fogC,45,135);
  const P=[[-.82,.6,70,.9],[.78,.42,85,1.1],[.15,.82,105,1.2],[.92,.8,60,.55]];
  for(const [x,y,z,sc] of P){const g=new THREE.Group();
   const top=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,.35,6),new THREE.MeshStandardMaterial({color:0x9CCB5A,flatShading:true,roughness:.9}));g.add(top);
@@ -1576,21 +1652,21 @@ function skyDeco(){const sky=$('sky');const cs=[[12,52,90,26,70],[34,120,60,18,9
  $('worry').placeholder=T.ph;$('worry').setAttribute('aria-label',T.ph);$('go').lastChild.textContent=T.go;$('hint').textContent=T.hint;$('load').lastChild.textContent=T.load;document.documentElement.lang=ZH?'zh-Hans':'en';
  const tod=todNow();addIslets(tod);applyTod(tod);applyQuality();document.body.classList.toggle('calm',!!SET().calm);
  const cells=state.land.map(k=>k.split(',').map(Number));const lateBloom=[];
- const pond=state.pond;
- for(const [q,r] of cells){const k=key(q,r);const water=k===pond;const t=await addTile(q,r,water);if(water){t.bloom=true;const l=await model(KK+'waterlily_A.gltf',{w:.7});l.position.y=-.12;t.group.add(l);continue}
+ const pond=new Set(state.ponds);
+ for(const [q,r] of cells){const k=key(q,r);const water=pond.has(k);const t=await addTile(q,r,water);if(water){t.bloom=true;await pondDeco(t);continue}
   if(state.bloomed[k]){t.bloom=true;tintTile(t,1);lateBloom.push(t)}else await addRock(t,k==='0,0')}
  if(DEMO){const keys=['1,0','0,1','-1,1','2,-1','1,-2','-2,1','-1,0','0,2','2,-2','-2,2'];const WS=ZH?['周一例会','房租','吵架','失眠','又被骂','面试','妈妈的电话','腰疼']:['MONDAY','RENT','FIGHT','INSOMNIA','ANGRY','INTERVIEW','MOM CALLED','BACK PAIN'];let i=0;
  for(const k of keys.slice(0,+params.get('demo')||6)){const t=tiles.get(k);if(t&&t.rock){t.group.remove(t.rock.holder);t.group.remove(t.rock.weeds);t.rock=null;await bloomTile(t,true,{s:i*7919+13,c:CATS[i%CATS.length][0],w:WS[i%8],d:Date.now()-(i+1)*259200000})}i++}}
  await underside();skyDeco();setMode(false);
  // the island and rocks show first; plants, joys and residents fill in right after
  const late=(async()=>{for(const t of lateBloom){await bloomTile(t,true);await new Promise(r=>setTimeout(r,0))}for(const j of (state.joys||[]))joyFlower(j.k,false,j.tg);addDrift();syncFlies();if(document.body.classList.contains('night')||params.has('night'))addFireflies();addFish().then(()=>{for(const b of BRES)if(state.breaths>=b[1])spawnBres(b[0])});
-  const b=[...tiles.values()].filter(t=>t.bloom&&!t.water).length;for(const a of ANIMALS)if(b>=a[2])await spawnAnimal(a,true);runReveal()})();
+  await herdUpdate(true);runReveal()})();
  setCount();frame(null);camera.position.copy(camWant).add(new THREE.Vector3(0,4,6));camLook.copy(lookWant);camB.copy(camera.position);lookB.copy(lookWant);placeIslets();greet();
  const n=nextWild();if(n)setTimeout(()=>focus(n),600);
- $('load').style.opacity=0;setTimeout(()=>$('load').remove(),600);webInit();{const T0=new Date().toDateString();state.dayset=state.dayset||[];if(!state.dayset.includes(T0)){state.dayset.push(T0);state.dayset=state.dayset.slice(-30)}}
+ $('load').style.opacity=0;setTimeout(()=>$('load').remove(),600);webInit();setTimeout(()=>{for(const f of ROCKS){rockFrags(f,false)}},2500);{const T0=new Date().toDateString();state.dayset=state.dayset||[];if(!state.dayset.includes(T0)){state.dayset.push(T0);state.dayset=state.dayset.slice(-30)}}
  if((!DEMO||params.has('intro'))&&!state.onb&&!Object.keys(state.bloomed).some(k=>state.bloomed[k]&&state.bloomed[k].d)){state.onb=1;playIntro(()=>setTimeout(()=>{if(state.onb===1){$('pickbtn').classList.add('glow');coach(T.ob1,$('bar'),'above')}},700))}
  requestAnimationFrame(loop);
- window.__cam=camera;window.__ren=renderer;window.__scene=scene;window.__rg={get uZoom(){return uZoom},uPan,hit,tiles,get state(){return state},openBook,intro:playIntro,pack:packGarden,unpack:unpackGarden,openImport,get current(){return current}};
+ window.__cam=camera;window.__ren=renderer;window.__scene=scene;window.__rg={get uZoom(){return uZoom},uPan,hit,tiles,get state(){return state},openBook,intro:playIntro,pack:packGarden,unpack:unpackGarden,openImport,startSmash,plantGood,get current(){return current}};
 }catch(e){const L=$('load');if(L){L.textContent='Could not load: '+(e&&e.message||e);L.style.padding='24px';L.style.textAlign='center'}}})();
 </script>
 </body>
