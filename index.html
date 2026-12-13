@@ -364,8 +364,8 @@ body.intro #top,body.intro #bar,body.intro #bookbtn,body.intro #sky,body.intro #
 @keyframes lsweep{to{left:120%}}@keyframes lsway{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
 .petal{position:fixed;left:0;top:0;z-index:7;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:0 100% 0 100%;border:2px solid #3B2A1E;pointer-events:none;will-change:transform}
 #bookbtn.gulp{animation:gulp .5s cubic-bezier(.3,1.8,.5,1)}@keyframes gulp{0%{transform:scale(1)}30%{transform:scale(1.18,.88)}60%{transform:scale(.94,1.06)}100%{transform:scale(1)}}
-#count .rn{display:inline-block;position:relative;overflow:hidden;height:1.25em;vertical-align:-.28em;min-width:.7em}#count .rn>span{display:block;line-height:1.25em}
-#count .rn .o{animation:rno .5s cubic-bezier(.3,1.4,.5,1) forwards}#count .rn .n{position:absolute;left:0;top:0;transform:translateY(110%);animation:rnn .5s cubic-bezier(.3,1.4,.5,1) .05s forwards}
+#count .rn{display:inline-grid;position:relative;overflow:hidden;height:1.25em;vertical-align:-.28em;min-width:.7em}#count .rn>span{display:block;grid-area:1/1;line-height:1.25em;text-align:left}
+#count .rn .o{animation:rno .5s cubic-bezier(.3,1.4,.5,1) forwards}#count .rn .n{transform:translateY(110%);animation:rnn .5s cubic-bezier(.3,1.4,.5,1) .05s forwards}
 @keyframes rno{to{transform:translateY(-110%);opacity:0}}@keyframes rnn{to{transform:translateY(0)}}
 #count.bump{animation:cbump .5s cubic-bezier(.3,1.8,.5,1)}@keyframes cbump{30%{transform:scale(1.08)}100%{transform:scale(1)}}
 #count i b{transition:width .9s cubic-bezier(.25,1.25,.4,1)!important}
@@ -1163,7 +1163,7 @@ function buildPick(){const P=$('pick');P.querySelector('.q0').textContent=T.q0;P
   const gh=P.querySelector('.ghint');gh.textContent=T.goodHint;gh.classList.toggle('on',!!(PK.l&&isGood(PK.l)));const go=P.querySelector('.go');go.textContent=PK.l&&isGood(PK.l)?T.pgoG:T.pgo;go.disabled=!(PK.l&&PK.f)};
  P.querySelectorAll('.wx button').forEach(b=>b.onclick=()=>{PK.l=+b.dataset.v;tone(880-PK.l*70,.1,.05,'sine');fill();sync()});
  P.querySelector('.more').onclick=()=>{const t=P.querySelector('.txt');t.classList.add('on');t.focus()};
- P.querySelector('.x').onclick=closePick;P.querySelector('.go').onclick=()=>{const tx=P.querySelector('.txt');PK.txt=tx.value.trim();tx.value='';tx.blur();tx.classList.remove('on');const S={tags:PK.tags.slice(),f:PK.f,l:PK.l,txt:PK.txt};PK.tags=[];PK.f=null;PK.l=0;mode=null;sync();window.__pg=Date.now();closePick();setTimeout(()=>isGood(S.l)?plantGood(S):startSmash(S),250)};
+ P.querySelector('.x').onclick=closePick;P.querySelector('.go').onclick=()=>{const tx=P.querySelector('.txt');PK.txt=tx.value.trim();tx.value='';tx.blur();tx.classList.remove('on');const S={tags:PK.tags.slice(),f:PK.f,l:PK.l,txt:PK.txt};PK.tags=[];PK.f=null;PK.l=0;mode=null;sync();window.__pg=Date.now();closePick();if(S.txt&&CRISIS.test(S.txt)){calming=true;setTimeout(showSOS,300);return}setTimeout(()=>isGood(S.l)?plantGood(S):startSmash(S),250)};
  buildPick.sync=sync;sync()}
 async function plantGood(S){
  const items=S.tags.length?S.tags:[null];state.joys=state.joys||[];
