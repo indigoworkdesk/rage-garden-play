@@ -1580,7 +1580,7 @@ const FB_URL='https://rg-feedback.indigo-workdesk.workers.dev/';
 const IS_NATIVE=(()=>{try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}catch(e){return false}})();
 const IS_WEB=!IS_NATIVE&&!DEMO&&(!/claudeusercontent|claude\.ai|localhost|127\.0\.0\.1/.test(location.hostname)||params.has('webtest'));
 const SRC=(()=>{const f=(params.get('from')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,16);try{if(f){localStorage.setItem('rg_src',f);return f}return localStorage.getItem('rg_src')||'direct'}catch(e){return f||'direct'}})();
-let WEBCFG={live:false,url:''};
+let WEBCFG={live:true,url:'https://apps.apple.com/app/id6844704148'};
 function track(e,daily){if(!IS_WEB)return;try{const k='rg_ev_'+e,v=daily?new Date().toDateString():'1';if(localStorage.getItem(k)===v)return;localStorage.setItem(k,v)}catch(_){}
  try{fetch(FB_URL+'hit?e='+e+'&s='+encodeURIComponent(SRC),{mode:'no-cors',keepalive:true}).catch(()=>{})}catch(_){}}
 async function webInit(){if(!IS_WEB)return;track('open',true);try{const r=await fetch(FB_URL+'cfg',{cache:'no-store'});WEBCFG=await r.json()}catch(e){}}
