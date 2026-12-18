@@ -633,7 +633,10 @@ body.qs #hint{display:none!important}
 #post .pbar .ps{background:#FFD84A}
 </style>
 <script>/* count a web visit as soon as the page starts, not after the garden finishes loading */
-/* preview build: no visit counting */</script>
+(function(){try{var P=new URLSearchParams(location.search);if(window.Capacitor||P.has('demo')||(/claudeusercontent|claude\.ai|localhost|127\.0\.0\.1/.test(location.hostname)&&!P.has('webtest')))return;
+var f=(P.get('from')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,16),s=f;try{if(f)localStorage.setItem('rg_src',f);else s=localStorage.getItem('rg_src')||'direct'}catch(e){s=f||'direct'}
+var k='rg_ev_open',v=new Date().toDateString();try{if(localStorage.getItem(k)===v)return;localStorage.setItem(k,v)}catch(e){}
+fetch('https://rg-feedback.indigo-workdesk.workers.dev/hit?e=open&s='+encodeURIComponent(s),{mode:'no-cors',keepalive:true}).catch(function(){})}catch(e){}})()</script>
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div><canvas id="stars" aria-hidden="true"></canvas><div id="vig" aria-hidden="true"></div><div id="haze" aria-hidden="true"></div>
@@ -900,6 +903,11 @@ const CRISIS=/不想活|想死|去死吧我|自杀|轻生|结束生命|活着没
 const RESP={zh:{happy:['好心情也值得一朵花。','笑出来的，都算放下了。','把这份开心也种下吧。'],angry:['够响吗？够响就好。','还气也没事，石头反正没了。','这几下，挺用力的。'],sad:['不用急着好起来。','难过的日子，也能长出东西。','想在这儿待多久都行。'],tired:['累，本身就是理由。','累着也来了，算数。','歇一歇，不算落后。'],vague:['不用解释。','说不清，但砸得碎。','有些事不用说清楚。'],joy:['这朵花替你记着。','好事也值得被记住。','今天值得一朵花。']},
  en:{happy:['A good mood deserves a flower too.','Laughing it off counts.','Plant that one as well.'],angry:['Loud enough? Good.','Still mad is fine. The rock’s gone anyway.','You hit that like you meant it.'],sad:['No rush to feel better.','Heavy days still grow things.','Sit here as long as you like.'],tired:['Tired counts as a reason.','You showed up tired. Still counts.','Resting isn’t falling behind.'],vague:['You don’t have to explain it.','Hard to name. Easy to smash.','Some things don’t need words.'],joy:['This flower will remember it for you.','Good things deserve to be kept.','Today earned a flower.']}};
 const pickR=a=>a[Math.floor(Math.random()*a.length)];
+// quiet-time jobs: run one at a time, only when nobody is tapping and few animations are playing
+const idleQ=[];let idleT=0;
+function whenIdle(fn,key){if(key&&idleQ.some(j=>j.key===key))return;idleQ.push({fn,key});if(!idleT)idleT=setTimeout(idlePump,500)}
+function idlePump(){idleT=0;if(!idleQ.length)return;const busy=performance.now()-(typeof lastHitT==='number'?lastHitT:0)<1500||(typeof tweens!=='undefined'&&tweens.length>2)||document.body.classList.contains('tapping');
+ if(busy){idleT=setTimeout(idlePump,400);return}const j=idleQ.shift();try{j.fn()}catch(e){console.warn(e)}if(idleQ.length)idleT=setTimeout(idlePump,160)}
 function pickNew(a){const rec=(typeof state!=='undefined'&&state.recentLines)||[];const f=a.filter(x=>!rec.includes(x));const v=pickR(f.length?f:a);if(typeof state!=='undefined'){state.recentLines=[v,...rec.filter(x=>x!==v)].slice(0,15)}return v}
 function moodOf(t){for(const k of ['angry','sad','tired','happy'])if(MOOD[k].test(t))return k;return null}
 function respond(words,cat){const R=RESP[ZH?'zh':'en'],all=words.join(' ');const m=moodOf(all);let line;
@@ -1491,12 +1499,12 @@ async function bloomTile(t,instant=false,info){
   const m=await model(p[0],{h:p[1]*(cat?1.09:1.3)*(.85+rnd()*.35)});if(p[0].includes('Flower'))tintModel(m,null,PETALS[Math.floor(rnd()*PETALS.length)]);m.position.set(spots[i][0],0,spots[i][1]);m.rotation.y=rnd()*6.28;t.flora.add(m);t.plants.push(m);
   if(!instant){m.scale.setScalar(.001);grow(m,(i+1)*.12)}
  }
- await decorate(t,rnd,instant);if(!reveal)setTimeout(()=>bakeTile(t),instant?50:3600);
+ await decorate(t,rnd,instant);if(!reveal){if(instant)setTimeout(()=>bakeTile(t),50);else setTimeout(()=>whenIdle(()=>bakeTile(t),'b'+t.k),2400)}
  if(!instant)tween(1200,k=>tintTile(t,k));else tintTile(t,1);grassFor(t,!instant)}
 const _inv=new THREE.Matrix4(),_mm=new THREE.Matrix4(),_c=new THREE.Color(),_bakedColor=new THREE.Color();
 const sameDay=(a,b)=>new Date(a).toDateString()===new Date(b).toDateString();const revealQ=[];
 function runReveal(){if(!revealQ.length)return;const L=revealQ.splice(0);setTimeout(()=>nightNote(L),1300+L.length*260);
- L.forEach((t,i)=>setTimeout(()=>{const v=rec(t.k);if(v)delete v.sp;tween(1100,k=>t.flora.scale.setScalar(SPROUT_SCALE+(1-SPROUT_SCALE)*easeOutBack(k)),()=>{t.flora.scale.setScalar(1);bakeTile(t)});sparkle(t.pos.clone().setY(.4),10);sPop(i)},1600+i*260));setTimeout(save,1600+L.length*260+1500)}
+ L.forEach((t,i)=>setTimeout(()=>{const v=rec(t.k);if(v)delete v.sp;tween(1100,k=>t.flora.scale.setScalar(SPROUT_SCALE+(1-SPROUT_SCALE)*easeOutBack(k)),()=>{t.flora.scale.setScalar(1);whenIdle(()=>bakeTile(t),'b'+t.k)});sparkle(t.pos.clone().setY(.4),10);sPop(i)},1600+i*260));setTimeout(save,1600+L.length*260+1500)}
 function bakeTile(t){if(t.water||t.rock||t.baked||!t.group.parent)return;t.baked=true;t.group.updateMatrixWorld(true);_inv.copy(t.group.matrixWorld).invert();
  const keep=new Set();if(t.hero)t.hero.traverse(o=>keep.add(o));const B={f:{P:[],N:[],C:[]},d:{P:[],N:[],C:[]}};const kill=[];
  t.group.traverse(o=>{if(!o.isMesh||keep.has(o)||o.userData.nobake||o.isSkinnedMesh)return;let vis=true;for(let a=o;a;a=a.parent)if(!a.visible){vis=false;break}if(!vis)return;
@@ -1656,7 +1664,7 @@ const sBreak=()=>{const a=ac();if(!a)return;
  burstNoise(.03,'highpass',2400,.6,.62);                                   // the snap
  thump(96,30,.55,.62);thump(60,26,.7,.34,.02);                              // the boom you feel
  burstNoise(.45,'lowpass',1700,.6,.5,.01);burstNoise(.28,'bandpass',600,.8,.32,.03);  // the crumble
- for(let i=0;i<16;i++){const w=.16+Math.pow(Math.random(),1.6)*.85;partials(1100+Math.random()*1700,.035+.05*(1-w),.05+Math.random()*.04,w,(Math.random()-.5)*.9)} // pebbles landing
+ for(let i=0;i<12;i++){const w=.16+Math.pow(Math.random(),1.6)*.85;burstNoise(.018,'bandpass',1400+Math.random()*2600,3.5,.05+.09*(1-w),w)} // pebbles landing
  [523,659,784,1047].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='triangle';const t=a.currentTime+.32+i*.075;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.085,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.6);o.connect(g);outFX(g);o.start(t);o.stop(t+.7)})};
 // small bell: a sine carrier with a decaying FM sideband — glassy, not a beep
 function bell(f,gain,when=0,dur=1.3){const a=AC;const t=a.currentTime+when;const c=a.createOscillator(),m=a.createOscillator(),mg=a.createGain(),g=a.createGain();
@@ -1693,11 +1701,11 @@ function ambStop(){if(!AMB.on)return;AMB.on=false;clearTimeout(AMB.t);try{AMB.ma
 addEventListener('pointerdown',()=>ambStart(),{once:true});
 try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
 let audioStale=false;
-function audioRebuild(){const old=AC;const was=AMB.on;if(was){AMB.on=false;clearTimeout(AMB.t);try{AMB.nodes.forEach(n=>{try{n.stop()}catch(e){}})}catch(e){}}AC=null;FX=null;noiseClips.clear();try{old&&old.close()}catch(e){}ctx();if(was||(state.set||{}).amb!==false)ambStart()}
+function audioRebuild(){const old=AC;const was=AMB.on;if(was){AMB.on=false;clearTimeout(AMB.t);try{AMB.nodes.forEach(n=>{try{n.stop()}catch(e){}})}catch(e){}}AC=null;FX=null;BUS=null;noiseClips.clear();try{old&&old.close()}catch(e){}ctx();if(was||(state.set||{}).amb!==false)ambStart()}
 function audioWake(){if(!AC)return;if(AC.state==='closed'){audioRebuild();return}if(AC.state!=='running'){AC.resume().catch(()=>{})}}
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden){audioStale=true;try{AC.suspend()}catch(e){}}else audioWake()});
 addEventListener('pageshow',e=>{if(e.persisted)audioStale=true;audioWake()});addEventListener('focus',audioWake);
-addEventListener('pointerdown',()=>{if(!AC)return;if(audioStale||AC.state!=='running'){audioStale=false;audioRebuild()}},{capture:true,passive:true});
+addEventListener('pointerdown',()=>{if(!AC)return;if(audioStale){audioStale=false;audioRebuild();return}if(AC.state!=='running'){const A=AC;A.resume().catch(()=>{});setTimeout(()=>{if(AC===A&&A.state!=='running')audioRebuild()},350)}},{capture:true,passive:true});
 const buzz=p=>{const v=(state.set||{}).vib??2;if(!v)return;try{navigator.vibrate&&navigator.vibrate(v===1?(Array.isArray(p)?p.map(x=>x*.5):p*.5):p)}catch(e){}};
 
 // ---------- camera framing ----------
@@ -1792,7 +1800,7 @@ async function hit(){lastHitT=performance.now();
   if(state.set?.calm){smash(t);return}
   t.breaking=1;for(const m of r.mats)m.emissiveIntensity=.62;r.core.scale.setScalar(1.25);
   const h0=r.holder;h0.scale.set(1.1,.88,1.1);hbuzz('HEAVY');sHit(1);
-  hitStop=performance.now()+95;setTimeout(()=>{t.breaking=0;if(t.rock===r)smash(t)},95)}}
+  setTimeout(()=>{t.breaking=0;if(t.rock===r)smash(t)},70)}}
 let hitStop=0;
 let cmb=0,cmbT=0,cmbRock=null;
 const SET=()=>{state.set=state.set||{};return state.set};const STRM=[.6,1,1.5];
@@ -2001,14 +2009,21 @@ function retireUnderside(group){
  for(const g of geometries)g.dispose();
  for(const m of materials)m.dispose();
 }
-async function underside(){if(under)retireUnderside(under);const g=new THREE.Group();const b=mkB();const L=new Set(state.land);
+// Each tile's earth and moss rim is built once and kept; when the land grows only the tiles whose
+// shape changed (the new ones and their neighbours) are rebuilt, then the pieces are joined.
+const UCACHE=new Map();
+async function underside(){if(under)retireUnderside(under);const g=new THREE.Group();const L=new Set(state.land);const parts=[];let n=0;
  for(const k of L){const [q,r]=k.split(',').map(Number);const p=hexPos(q,r),d=hd(q,r),t=tiles.get(k),dy=t?t.dy:0;const h=Math.max(.9,1.2+Math.min(L.size,19)/19*1.9-d*.4)+hrand(q,r,7)*.6;
-  layeredEarth(b,p,dy,h,q,r);
-  if(!t?.water)NB.forEach(([dq,dr],e)=>{
-   if(!L.has(key(q+dq,r+dr)))mossRim(b,p,dy,q,r,e,hexPos(dq,dr).normalize());
-  });
- }
- const um=new THREE.Mesh(b.geo(),FMAT);um.receiveShadow=true;g.add(um);
+  const water=!!t?.water;let mask=0;NB.forEach(([dq,dr],e)=>{if(!L.has(key(q+dq,r+dr)))mask|=1<<e});
+  const sig=dy.toFixed(4)+'|'+h.toFixed(4)+'|'+(water?1:0)+'|'+mask;let c=UCACHE.get(k);
+  if(!c||c.sig!==sig){const b=mkB();layeredEarth(b,p,dy,h,q,r);
+   if(!water)NB.forEach(([dq,dr],e)=>{if(mask&(1<<e))mossRim(b,p,dy,q,r,e,hexPos(dq,dr).normalize())});
+   const G=b.geo();c={sig,pos:G.attributes.position.array,nor:G.attributes.normal.array,col:G.attributes.color.array};G.dispose();UCACHE.set(k,c)}
+  parts.push(c);n+=c.pos.length}
+ for(const k of [...UCACHE.keys()])if(!L.has(k))UCACHE.delete(k);
+ const P=new Float32Array(n),N=new Float32Array(n),C=new Float32Array(n);let o=0;for(const c of parts){P.set(c.pos,o);N.set(c.nor,o);C.set(c.col,o);o+=c.pos.length}
+ const ug=new THREE.BufferGeometry();ug.setAttribute('position',new THREE.BufferAttribute(P,3));ug.setAttribute('normal',new THREE.BufferAttribute(N,3));ug.setAttribute('color',new THREE.BufferAttribute(C,3));ug.computeBoundingSphere();
+ const um=new THREE.Mesh(ug,FMAT);um.receiveShadow=true;g.add(um);
  foam.length=0;for(const pond of [...tiles.values()].filter(t=>t.water)){let pdir=null;{let best=-9;for(const [dq,dr] of NB){if(L.has(key(pond.q+dq,pond.r+dr)))continue;const v=hexPos(dq,dr).normalize();const sc=v.dot(pond.pos.clone().setY(0).normalize())+(pond.pos.lengthSq()<.01?1:0);if(sc>best){best=sc;pdir=v}}}
  if(pond&&pdir){const dir=pdir;const edge=pond.pos.clone().add(dir.clone().multiplyScalar(.95));
   if(!fallTex){const c=document.createElement('canvas');c.width=64;c.height=256;const cx=c.getContext('2d');cx.fillStyle='#4CB9CF';cx.fillRect(0,0,64,256);cx.fillStyle='rgba(207,249,245,.56)';for(let i=0;i<14;i++){cx.fillRect(Math.random()*56,Math.random()*256,4+Math.random()*6,20+Math.random()*40)}
@@ -2569,7 +2584,7 @@ function bloomNote(t,info,first){const e=$('echo');clearTimeout(card.t);e.classN
  const cta=e.querySelector('.cta');if(cta)cta.onclick=ev=>{ev.stopPropagation();close();finishFirst(true)};
  card.t=setTimeout(()=>{close();if(first)finishFirst(false)},first?14000:6000);bloomNote.close=close}
 function finishFirst(open){quickDone();if(open){mainAction()}else if(state.onb===1){$('pickbtn').classList.add('glow');coach(T.ob1,$('bar'),'above')}}
-document.addEventListener('pointerdown',e=>{const E=$('echo');if(E.classList.contains('note')&&!E.contains(e.target)&&bloomNote.close){const was=!!$('wel');bloomNote.close();if(was)finishFirst(false)}},true);
+document.addEventListener('pointerdown',e=>{const E=$('echo');if(E.classList.contains('note')&&!E.contains(e.target)&&!(e.target.closest&&e.target.closest('#post,#webm'))&&bloomNote.close){const was=!!$('wel');bloomNote.close();if(was)finishFirst(false)}},true);
 
 // ---- overnight: the flowers planted yesterday open; glide to the first one and name them ----
 function nightNote(L){if(!L.length)return;const names=[...new Set(L.map(t=>flowerOf(rec(t.k)).name))];
@@ -2622,13 +2637,13 @@ async function makeBloomPoster(t,info,showText){try{await document.fonts.ready}c
  x.font=`700 38px ${head}`;x.fillStyle='#233F39';x.fillText(TX.pLine,84,H-118);
  if(badge){const bw=300,bh=bw*40/119.66;x.drawImage(badge,W-84-bw,H-118-bh+16,bw,bh)}
  return c}
-async function sharePoster(t,info){let showText=false;const P=$('post');clearTimeout(card.t);// the card waits while the poster is open
+async function sharePoster(t,info){const P=$('post');if(P._busy||P.classList.contains('on'))return;P._busy=1;let showText=false;clearTimeout(card.t);// the card waits while the poster is open
  const draw=async()=>{const c=await makeBloomPoster(t,info,showText);P._c=c;P.querySelector('img').src=c.toDataURL('image/png')};
  P.querySelector('p').textContent=TX.shareHint;
  let bar=P.querySelector('.pbar');if(!bar){bar=document.createElement('div');bar.className='pbar';P.appendChild(bar)}
  const own=info&&info.x;
  bar.innerHTML=`${own?`<button class="pt" type="button">${esc(TX.shareShow)}</button>`:''}<button class="ps" type="button">${esc(TX.shareSave)}</button><button class="px" type="button">${esc(TX.shareClose)}</button>`;
- await draw();P.classList.add('on');
+ try{await draw()}finally{P._busy=0}P.classList.add('on');
  const tg=bar.querySelector('.pt');if(tg)tg.onclick=async e=>{e.stopPropagation();showText=!showText;tg.textContent=showText?TX.shareHide:TX.shareShow;await draw()};
  bar.querySelector('.px').onclick=e=>{e.stopPropagation();P.classList.remove('on');const E=$('echo');if(E.classList.contains('note')&&bloomNote.close)card.t=setTimeout(bloomNote.close,5000)};
  bar.querySelector('.ps').onclick=async e=>{e.stopPropagation();const c=P._c;if(!c)return;
@@ -3197,7 +3212,9 @@ for(const e of ['pointerup','pointercancel','lostpointercapture'])glass.addEvent
  if((!DEMO||params.has('first'))&&!state.onb&&!Object.keys(state.bloomed).some(k=>state.bloomed[k]&&state.bloomed[k].d)&&!params.has('intro')){setTimeout(()=>{if(!quickStart()){state.onb=1;$('pickbtn').classList.add('glow');coach(T.ob1,$('bar'),'above')}},250)}
  else if(params.has('intro')&&!state.onb){state.onb=1;playIntro(()=>setTimeout(()=>{const go=()=>{if(state.onb===1){$('pickbtn').classList.add('glow');coach(T.ob1,$('bar'),'above')}};if(!state.seenHow)showHow(()=>setTimeout(go,300));else go()},500))}
  requestAnimationFrame(loop);
- window.__cam=camera;window.__ren=renderer;window.__scene=scene;window.__rg={get uZoom(){return uZoom},uPan,hit,tiles,get state(){return state},openBook,intro:playIntro,pack:packGarden,unpack:unpackGarden,openImport,startSmash,plantGood,get current(){return current}};
+ // create the audio engine while nothing else is happening, so the first tap doesn't pay for it
+ setTimeout(()=>{const st=state.set||{};if(st.sfx!==false||st.amb!==false)ctx()},2500);
+ window.__cam=camera;window.__ren=renderer;window.__scene=scene;window.__rg={growLand,underside,smash,bloomTile,get tilesN(){return tiles.size},get uZoom(){return uZoom},uPan,hit,tiles,get state(){return state},openBook,intro:playIntro,pack:packGarden,unpack:unpackGarden,openImport,startSmash,plantGood,get current(){return current}};
 }catch(e){if(window.__noGL)return;const L=$('load');if(L){L.textContent='Could not load: '+(e&&e.message||e);L.style.padding='24px';L.style.textAlign='center'}}})();
 </script>
 </body>
